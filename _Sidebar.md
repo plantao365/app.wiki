@@ -1,3 +1,5 @@
+<img src="images/logo.png" width="48" alt="Plantão365" />
+
 **[[Home]]**
 
 **Implantação**

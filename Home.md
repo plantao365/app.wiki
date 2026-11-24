@@ -1,4 +1,6 @@
-# Plantão365
+<p align="center"><img src="images/logo.png" width="96" alt="Plantão365" /></p>
+
+<h1 align="center">Plantão365</h1>
 
 Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do gestor, preferências e exceções dos membros, saldo de horas previsto x realizado e avisos por e-mail.
 
