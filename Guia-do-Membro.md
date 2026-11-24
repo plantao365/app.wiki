@@ -9,7 +9,11 @@ Toda a equipe (escala publicada), em três visões: **Mês**, **Semana** e **Dia
 - **Mês**: as horas aparecem ao lado do nome (`+1` = termina no dia seguinte).
 - **Semana** e **Dia**: grade de 00h a 24h com um bloco por plantão (pessoa, faixa de horas no dia e duração). Plantão que passa da meia-noite é dividido entre os dois dias, com a indicação "continua no dia seguinte" ou "continuação do dia anterior". A faixa sombreada é a **jornada de trabalho** do time (ex.: 08:00–12:00 e 13:30–18:00), definida pelo gestor, que aparece só em dias úteis.
 
-![Calendário](images/schedule.png)
+![Calendário: visão mensal](images/schedule.png)
+
+![Calendário: visão semanal](images/schedule-week.png)
+
+![Calendário: visão diária](images/schedule-day.png)
 
 ## Minha escala
 

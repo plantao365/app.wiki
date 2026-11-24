@@ -40,6 +40,9 @@ Menu **Escala**.
 
 1. **Horário dos plantões**: ajuste início e fim por tipo de dia (dia útil, fim de semana, feriado) e clique **Salvar horários**.
 2. **Jornada de trabalho**: defina os períodos em que todo o time está trabalhando (ex.: 08:00–12:00 e 13:30–18:00). Use **Adicionar período** / **Remover período** (até 6, em ordem e sem sobreposição) e clique **Salvar jornada**. Ela aparece sombreada nas visões **Semana** e **Dia** do **Calendário**, só em dias úteis sem feriado nem férias coletivas. Padrão: 08:00–12:00 e 13:30–18:00.
+
+![Horário dos plantões e jornada de trabalho](images/work-hours.png)
+
 3. **Gerar escala**: informe *De* e *Até* e clique **Gerar rascunho**. O rodízio é determinístico e equilibrado pela disponibilidade de cada membro (exceções e preferências são respeitadas). Só rascunhos bloqueiam nova geração sobreposta.
 4. **Pesquisar escalas**: filtre por situação (Rascunho/Publicada) e por data; **Alterar** abre o editor.
 
