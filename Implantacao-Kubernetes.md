@@ -1,5 +1,7 @@
 # Implantação em produção (Kubernetes + CDN)
 
+> Implantação **Enterprise**. Compare as formas em [[Implantacao]].
+
 Para produção com front em CDN. Se preferir não configurar CDN, use a [[Implantacao-Imagem-Unica]] (API + front na mesma imagem). Para desenvolvimento e testes, use [[Implantacao-Docker-Compose]].
 
 A implantação tem duas partes:

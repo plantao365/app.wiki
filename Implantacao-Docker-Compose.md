@@ -1,5 +1,7 @@
 # Implantação com Docker Compose (desenvolvimento)
 
+> Implantação de **Desenvolvimento**. Compare as formas em [[Implantacao]].
+
 > **Somente desenvolvimento e testes.** Roda tudo em uma única máquina, sem alta disponibilidade. Para produção use [[Implantacao-Kubernetes]].
 
 Guia para subir o Plantão365 localmente com PostgreSQL, API e web.

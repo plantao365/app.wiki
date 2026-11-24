@@ -1,5 +1,7 @@
 # Implantação com imagem única (API + front)
 
+> Implantação **Básica**. Compare as formas em [[Implantacao]].
+
 Opção mais simples para produção: **uma imagem** contém a API e o front buildado. A API serve a SPA e as rotas `/api`, `/auth` e `/health` na mesma porta (`3000`), no mesmo domínio. Não precisa de CDN, nginx nem roteamento de caminhos.
 
 Quando usar:

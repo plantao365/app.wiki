@@ -4,9 +4,10 @@
 
 **Implantação**
 
-- [[Implantacao-Imagem-Unica]]
-- [[Implantacao-Kubernetes]]
-- [[Implantacao-Docker-Compose]] (dev)
+- [[Implantacao]]
+  - [[Implantacao-Imagem-Unica]] (básica)
+  - [[Implantacao-Kubernetes]] (enterprise)
+  - [[Implantacao-Docker-Compose]] (dev)
 - [[Configuracao]]
 - [[SSO-Entra-ID]]
 - [[Primeiro-Acesso]]
