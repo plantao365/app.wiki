@@ -1,11 +1,12 @@
-# Implantação com Docker Compose
+# Implantação com Docker Compose (desenvolvimento)
 
-Guia para subir o Plantão365 em um servidor próprio (self-hosted) com PostgreSQL, API e web.
+> **Somente desenvolvimento e testes.** Roda tudo em uma única máquina, sem alta disponibilidade. Para produção use [[Implantacao-Kubernetes]].
+
+Guia para subir o Plantão365 localmente com PostgreSQL, API e web.
 
 ## Pré-requisitos
 
 - Docker Engine 24+ e Docker Compose v2.
-- Um domínio com HTTPS (proxy reverso ou balanceador com TLS) para produção.
 - Acesso de rede do servidor ao SMTP (opcional) e ao `login.microsoftonline.com` (SSO).
 
 ## Passo a passo

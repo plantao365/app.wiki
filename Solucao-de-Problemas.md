@@ -2,7 +2,7 @@
 
 | Sintoma | Causa provável | Ação |
 | --- | --- | --- |
-| Web responde `502 Bad Gateway` | API não subiu | `docker compose logs api` |
+| Web responde `502 Bad Gateway` | API não subiu | `kubectl -n plantao365 logs deploy/plantao365-api` ou `docker compose logs api` |
 | API encerra com "obrigatória em produção" | faltam `OIDC_*` (ou `MANAGER_EMAILS`/master key) em `NODE_ENV=production` | preencha o que o log lista; ver [[Configuracao]] |
 | `docker compose` falha com "defina POSTGRES_PASSWORD" | `.env` sem a senha | defina `POSTGRES_PASSWORD` e `APP_BASE_URL` |
 | Login funciona e a sessão cai logo | cookie `Secure` em HTTP | use HTTPS, ou `COOKIE_SECURE=false` só em teste |
@@ -12,9 +12,19 @@
 | Tela de login diz "SSO não configurado" (e `/auth/login` dá 503) | sem `OIDC_*` fora de produção | entre pelo **Acesso master** ou preencha `OIDC_*`; ver [[SSO-Entra-ID]] |
 | Login master responde 429 | 5 falhas em 15 min | aguarde a janela esvaziar |
 | E-mails não chegam | sem `SMTP_HOST` (só log) ou SMTP incorreto | configure SMTP; veja `docker compose logs api` |
-| Erro de tabela inexistente | migrações não aplicadas | `docker compose run --rm api node dist/migrate.js up` |
+| Erro de tabela inexistente | migrações não aplicadas | reaplique o Job `plantao365-migrate` (Kubernetes) ou `docker compose run --rm api node dist/migrate.js up` |
 
 ## Comandos úteis
+
+Kubernetes:
+
+```bash
+kubectl -n plantao365 get pods
+kubectl -n plantao365 logs -f deploy/plantao365-api
+kubectl -n plantao365 logs job/plantao365-migrate
+```
+
+Docker Compose (desenvolvimento):
 
 ```bash
 docker compose ps

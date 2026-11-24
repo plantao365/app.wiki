@@ -4,7 +4,8 @@
 
 **Implantação**
 
-- [[Implantacao-Docker-Compose]]
+- [[Implantacao-Kubernetes]]
+- [[Implantacao-Docker-Compose]] (dev)
 - [[Configuracao]]
 - [[SSO-Entra-ID]]
 - [[Primeiro-Acesso]]

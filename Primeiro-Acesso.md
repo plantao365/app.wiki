@@ -18,8 +18,8 @@ Acesso de bootstrap para o primeiro login, antes de o SSO estar pronto ou de exi
 
    O prefixo `sk-` é só convenção (a mesma da master key do LiteLLM); a API exige apenas 12+ caracteres.
 
-2. Defina no `.env` (os dois, ou nenhum): `MASTER_USERNAME` e `MASTER_PASSWORD` (12+ caracteres).
-3. Reinicie a API (`docker compose up -d`).
+2. Defina (os dois, ou nenhum) `MASTER_USERNAME` e `MASTER_PASSWORD` (12+ caracteres): no Secret `plantao365-secret` (Kubernetes) ou no `.env` (compose).
+3. Reinicie a API (`kubectl -n plantao365 rollout restart deploy/plantao365-api` ou `docker compose up -d`).
 4. Na tela de login, abra **Acesso master**, informe usuário e senha e clique em **Entrar como master**.
 
 ![Acesso master](images/login-master.png)

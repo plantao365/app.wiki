@@ -1,6 +1,6 @@
 # Configuração
 
-Toda a configuração é por variáveis de ambiente. Com Docker Compose, defina no `.env` (modelo: `.env.example`).
+Toda a configuração é por variáveis de ambiente. Em Kubernetes, use o ConfigMap e o Secret de `deploy/k8s`; com Docker Compose (desenvolvimento), defina no `.env` (modelo: `.env.example`).
 
 ## Variáveis da API
 

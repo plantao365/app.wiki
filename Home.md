@@ -8,7 +8,8 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 
 ## Implantação (self-hosted)
 
-1. [[Implantacao-Docker-Compose]]: subir PostgreSQL, API e web.
+1. [[Implantacao-Kubernetes]]: implantação em produção (manifests no cluster).
+   - [[Implantacao-Docker-Compose]]: apenas desenvolvimento e testes.
 2. [[Configuracao]]: todas as variáveis de ambiente.
 3. [[SSO-Entra-ID]]: registrar o app no Microsoft Entra ID.
 4. [[Primeiro-Acesso]]: master key, gestores iniciais, convites e convidados.
