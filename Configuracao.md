@@ -15,6 +15,7 @@ Toda a configuração é por variáveis de ambiente. Em Kubernetes, use o Config
 | `MASTER_USERNAME` / `MASTER_PASSWORD` | não¹ | vazio | master key: usuário e senha (12+ caracteres) |
 | `SESSION_TTL_SECONDS` | não | `28800` | duração da sessão (mínimo 60) |
 | `COOKIE_SECURE` | não | produção: `true` | atributo Secure do cookie de sessão |
+| `CORS_ALLOWED_ORIGINS` | não | vazio | origens do front em outro domínio que a API (mesmo site), separadas por vírgula; habilita CORS com credenciais. Ver [[Implantacao-Kubernetes]] |
 | `OIDC_ISSUER` | produção | - | `https://login.microsoftonline.com/<tenant-id>/v2.0` |
 | `OIDC_CLIENT_ID` | produção | - | ID do aplicativo no Entra ID |
 | `OIDC_CLIENT_SECRET` | produção | - | segredo do cliente |
@@ -39,3 +40,5 @@ Toda a configuração é por variáveis de ambiente. Em Kubernetes, use o Config
 - **Senha do banco** com caracteres especiais deve ser URL-encoded, pois compõe a `DATABASE_URL`.
 - **SMTP**: sem `SMTP_HOST`, os e-mails apenas aparecem no log. Os envios passam por uma fila (`email_outbox`) com retentativas; nunca são enviados direto na requisição.
 - **Proxy**: o nginx do web repassa `/api` e `/auth` para a API (`API_UPSTREAM`, padrão `http://api:3000`). Healthchecks: API `/health`, web `/healthz`.
+
+**Variável de build do front:** `VITE_API_BASE_URL` (opcional, ex.: `https://api.suaempresa.com`). Vazia, o front chama `/api` e `/auth` no mesmo domínio.
