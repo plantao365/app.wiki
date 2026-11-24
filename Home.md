@@ -8,10 +8,7 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 
 ## Implantação (self-hosted)
 
-1. [[Implantacao]]: escolha a forma de implantação.
-   - [[Implantacao-Imagem-Unica]]: **Básica**, uma imagem com API + front (sem CDN).
-   - [[Implantacao-Kubernetes]]: **Enterprise**, API no cluster e front em CDN.
-   - [[Implantacao-Docker-Compose]]: **Desenvolvimento**, apenas desenvolvimento e testes.
+1. [[Implantacao]]: escolha a forma de implantação (básica, enterprise ou desenvolvimento).
 2. [[Configuracao]]: todas as variáveis de ambiente.
 3. [[SSO-Entra-ID]]: registrar o app no Microsoft Entra ID.
 4. [[Primeiro-Acesso]]: master key, gestores iniciais, convites e convidados.
