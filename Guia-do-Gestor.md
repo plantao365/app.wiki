@@ -39,13 +39,14 @@ Menu **Férias > Novas férias**. Tipos:
 Menu **Escala**.
 
 1. **Horário dos plantões**: ajuste início e fim por tipo de dia (dia útil, fim de semana, feriado) e clique **Salvar horários**.
-2. **Gerar escala**: informe *De* e *Até* e clique **Gerar rascunho**. O rodízio é determinístico e equilibrado pela disponibilidade de cada membro (exceções e preferências são respeitadas). Só rascunhos bloqueiam nova geração sobreposta.
-3. **Pesquisar escalas**: filtre por situação (Rascunho/Publicada) e por data; **Alterar** abre o editor.
+2. **Jornada de trabalho**: defina os períodos em que todo o time está trabalhando (ex.: 08:00–12:00 e 13:30–18:00). Use **Adicionar período** / **Remover período** (até 6, em ordem e sem sobreposição) e clique **Salvar jornada**. Ela aparece sombreada nas visões **Semana** e **Dia** do **Calendário**, só em dias úteis sem feriado nem férias coletivas. Padrão: 08:00–12:00 e 13:30–18:00.
+3. **Gerar escala**: informe *De* e *Até* e clique **Gerar rascunho**. O rodízio é determinístico e equilibrado pela disponibilidade de cada membro (exceções e preferências são respeitadas). Só rascunhos bloqueiam nova geração sobreposta.
+4. **Pesquisar escalas**: filtre por situação (Rascunho/Publicada) e por data; **Alterar** abre o editor.
 
 ![Escala: lista e gerar](images/schedule-admin-draft.png)
 
-4. No editor, o calendário mostra quem está em cada dia. Troque o responsável de um dia quando necessário.
-5. **Publicar escala** torna o rascunho oficial e dispara os avisos por e-mail. Se houver dias sem responsável, o sistema pede confirmação. **Descartar rascunho** exclui (só rascunho pode ser excluído).
+5. No editor, o calendário mostra quem está em cada dia. Troque o responsável de um dia quando necessário.
+6. **Publicar escala** torna o rascunho oficial e dispara os avisos por e-mail. Se houver dias sem responsável, o sistema pede confirmação. **Descartar rascunho** exclui (só rascunho pode ser excluído).
 
 ![Rascunho no editor](images/schedule-admin-editor.png)
 
