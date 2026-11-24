@@ -14,6 +14,7 @@ Toda a configuração é por variáveis de ambiente. Em Kubernetes, use o Config
 | `MANAGER_EMAILS` | produção¹ | vazio | gestores iniciais, separados por vírgula |
 | `MASTER_USERNAME` / `MASTER_PASSWORD` | não¹ | vazio | master key: usuário e senha (12+ caracteres) |
 | `SESSION_TTL_SECONDS` | não | `28800` | duração da sessão (mínimo 60) |
+| `WEB_DIST_DIR` | não | vazio | pasta do build do front servida pela API (imagem única; já definida na imagem). Ver [[Implantacao-Imagem-Unica]] |
 | `COOKIE_SECURE` | não | produção: `true` | atributo Secure do cookie de sessão |
 | `CORS_ALLOWED_ORIGINS` | não | vazio | origens do front em outro domínio que a API (mesmo site), separadas por vírgula; habilita CORS com credenciais. Ver [[Implantacao-Kubernetes]] |
 | `OIDC_ISSUER` | produção | - | `https://login.microsoftonline.com/<tenant-id>/v2.0` |

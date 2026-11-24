@@ -4,6 +4,7 @@
 
 **Implantação**
 
+- [[Implantacao-Imagem-Unica]]
 - [[Implantacao-Kubernetes]]
 - [[Implantacao-Docker-Compose]] (dev)
 - [[Configuracao]]
