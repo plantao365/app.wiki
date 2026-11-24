@@ -1,37 +1,47 @@
-# Implantação em Kubernetes (produção)
+# Implantação em produção (Kubernetes + CDN)
 
-Forma recomendada para produção. Os manifests (Kustomize) ficam em [`deploy/k8s`](https://github.com/diovanibmotta/plantao365/tree/main/deploy/k8s). Para desenvolvimento e testes, use [[Implantacao-Docker-Compose]].
+Forma recomendada para produção. Para desenvolvimento e testes, use [[Implantacao-Docker-Compose]].
 
-## O que é criado
+A implantação tem duas partes:
+
+| Parte | Onde roda | Como |
+| --- | --- | --- |
+| **API** | cluster Kubernetes | manifests Kustomize em [`deploy/k8s`](https://github.com/diovanibmotta/plantao365/tree/main/deploy/k8s) |
+| **Frontend** (SPA) | CDN (de sua preferência) | arquivos estáticos de `apps/web/dist` |
+| **PostgreSQL** | fora dos manifests | serviço gerenciado ou operador (ex.: CloudNativePG) |
+
+```
+usuário ──► CDN (https://plantao.suaempresa.com)
+              ├─ /*          ──► arquivos estáticos (bucket/storage)
+              └─ /api/*, /auth/* ──► Ingress ──► Service ──► API (pods) ──► PostgreSQL
+```
+
+> **Mesmo domínio é obrigatório.** O front chama a API por URLs relativas (`/api`, `/auth`) e a sessão usa cookie `Secure`. Por isso o CDN deve servir a SPA **e** encaminhar `/api/*` e `/auth/*` para a API no mesmo domínio público. `APP_BASE_URL` e `OIDC_REDIRECT_URI` usam esse domínio.
+
+## 1. API no Kubernetes
+
+### O que é criado
 
 | Recurso | Arquivo | Observação |
 | --- | --- | --- |
 | Namespace `plantao365` | `namespace.yaml` | |
 | ConfigMap `plantao365-config` | `configmap.yaml` | variáveis não sensíveis (`APP_BASE_URL`, `OIDC_*`, `MANAGER_EMAILS`, SMTP) |
 | Secret `plantao365-secret` | `secret.example.yaml` (modelo) | `DATABASE_URL`, `OIDC_CLIENT_SECRET`, master key, SMTP; criado fora do Git |
-| API: Deployment, Service, PDB | `api.yaml` | 2 réplicas, porta 3000, probes em `/health` |
-| Web: Deployment, Service, PDB | `web.yaml` | nginx, 2 réplicas, probes em `/healthz`; repassa `/api` e `/auth` à API |
-| Ingress | `ingress.yaml` | termina TLS; ajuste host, classe e issuer |
+| Deployment, Service e PDB da API | `api.yaml` | 2 réplicas, porta 3000, probes em `/health` |
+| Ingress | `ingress.yaml` | expõe `/api`, `/auth` e `/health` no **host de origem** (ex.: `origin-plantao.suaempresa.com`) |
 | Job `plantao365-migrate` | `migrate-job.yaml` | aplica as migrações |
 
-O PostgreSQL **não** faz parte dos manifests: use um serviço gerenciado ou um operador (ex.: CloudNativePG) e informe a conexão em `DATABASE_URL`.
+### Pré-requisitos
 
-## Pré-requisitos
-
-- Cluster Kubernetes com Ingress controller e, de preferência, cert-manager.
+- Cluster Kubernetes com Ingress controller e cert-manager (ou certificado TLS próprio para o host de origem).
 - PostgreSQL 17 acessível pelo cluster, com banco e usuário criados.
-- Domínio com DNS apontando para o Ingress.
-- Imagens no registry: API em `ghcr.io/diovanibmotta/plantao365-api` (publicada a cada release); **web** ainda não é publicada, então construa e envie para seu registry:
+- Imagem da API: `ghcr.io/diovanibmotta/plantao365-api` (publicada a cada release).
+- Um CDN (seção 2) e um domínio público apontando para ele.
 
-  ```bash
-  docker build -f apps/web/Dockerfile -t registry.suaempresa.com/plantao365-web:X.Y.Z .
-  docker push registry.suaempresa.com/plantao365-web:X.Y.Z
-  ```
+### Passo a passo
 
-## Passo a passo
-
-1. Ajuste `configmap.yaml`: `APP_BASE_URL`, `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_REDIRECT_URI` (`<URL pública>/auth/callback`), `MANAGER_EMAILS` e SMTP. Veja [[Configuracao]] e [[SSO-Entra-ID]].
-2. Ajuste `ingress.yaml` (host, `ingressClassName`, issuer do cert-manager) e `images` em `kustomization.yaml` (nome e tag das imagens).
+1. Ajuste `configmap.yaml`: `APP_BASE_URL` (domínio **público**, do CDN), `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_REDIRECT_URI` (`<URL pública>/auth/callback`), `MANAGER_EMAILS` e SMTP. Veja [[Configuracao]] e [[SSO-Entra-ID]].
+2. Ajuste `ingress.yaml` (host de origem, `ingressClassName`, issuer do cert-manager) e a tag da imagem em `kustomization.yaml`.
 3. Crie o namespace e o Secret (senha do banco com caracteres especiais: URL-encode):
 
    ```bash
@@ -51,20 +61,147 @@ O PostgreSQL **não** faz parte dos manifests: use um serviço gerenciado ou um 
    kubectl -n plantao365 wait --for=condition=complete job/plantao365-migrate --timeout=300s
    ```
 
-5. Confira:
+5. Confira a origem (aponte o DNS do host de origem para o Ingress):
 
    ```bash
    kubectl -n plantao365 get pods,ingress
-   curl -f https://plantao.suaempresa.com/healthz
+   curl -f https://origin-plantao.suaempresa.com/health
    ```
+
+## 2. Frontend no CDN
+
+### Build
+
+```bash
+npm ci
+npm run build -w @diovanibmotta/plantao365-shared
+npm run build -w @diovanibmotta/plantao365-web      # saída: apps/web/dist
+```
+
+Não há variável de build: o mesmo `dist` serve qualquer ambiente, pois a API é acessada por caminho relativo.
+
+### Requisitos que o CDN precisa cumprir
+
+| Requisito | Detalhe |
+| --- | --- |
+| Roteamento por caminho | `/api/*` e `/auth/*` vão para a origem da API (host do Ingress); o restante vai para o armazenamento estático |
+| Sem cache em `/api/*` e `/auth/*` | cache desabilitado; encaminhar **todos** os métodos (GET, POST, PATCH, DELETE), **cookies** e o header `X-Requested-With` (CSRF) |
+| Fallback da SPA | caminho inexistente (404/403) responde `/index.html` com status 200 (rotas como `/my-schedule`, `/schedule` são do React Router) |
+| Cache | `/assets/*`: `public, max-age=31536000, immutable` (nomes com hash). `index.html` e `site.webmanifest`: `no-cache` |
+| Content-Type | `site.webmanifest` como `application/manifest+json` |
+| Cabeçalhos de segurança | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` (o nginx do compose já os envia) |
+| HTTPS | TLS no domínio público; cookie de sessão é `Secure` em produção |
+
+### Exemplo A: AWS (S3 + CloudFront)
+
+1. Bucket privado (acesso só pelo CloudFront via Origin Access Control):
+
+   ```bash
+   aws s3api create-bucket --bucket plantao365-web-prd --region us-east-1
+   aws s3api put-public-access-block --bucket plantao365-web-prd \
+     --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+   ```
+
+2. Distribuição CloudFront com **duas origens** e **três comportamentos**:
+
+   | Origem | Tipo |
+   | --- | --- |
+   | `s3-web` | bucket `plantao365-web-prd` com OAC |
+   | `api` | domínio personalizado `origin-plantao.suaempresa.com` (HTTPS) |
+
+   | Comportamento (path pattern) | Origem | Política de cache | Origin request policy | Métodos |
+   | --- | --- | --- | --- | --- |
+   | `/api/*` | `api` | `CachingDisabled` | `AllViewer` (repassa cookies e headers) | todos |
+   | `/auth/*` | `api` | `CachingDisabled` | `AllViewer` | todos |
+   | `Default (*)` | `s3-web` | `CachingOptimized` | nenhuma | GET, HEAD |
+
+   Em **Custom error responses**: códigos `403` e `404` respondem `/index.html` com HTTP `200` (fallback da SPA). Associe o certificado ACM (us-east-1) e o domínio `plantao.suaempresa.com`. Para os cabeçalhos de segurança, anexe uma *response headers policy* (a gerenciada `SecurityHeadersPolicy` cobre `nosniff` e `X-Frame-Options`).
+
+   > Com `AllViewer`, o header `Host` repassado à origem é o do domínio público. Se o Ingress rotear por host de origem, use a política `AllViewerExceptHostHeader`.
+
+3. Publicar (a cada release):
+
+   ```bash
+   aws s3 sync apps/web/dist s3://plantao365-web-prd --delete \
+     --exclude index.html --exclude site.webmanifest \
+     --cache-control "public,max-age=31536000,immutable"
+   aws s3 cp apps/web/dist/index.html s3://plantao365-web-prd/index.html \
+     --cache-control "no-cache" --content-type "text/html"
+   aws s3 cp apps/web/dist/site.webmanifest s3://plantao365-web-prd/site.webmanifest \
+     --cache-control "no-cache" --content-type "application/manifest+json"
+   aws cloudfront create-invalidation --distribution-id <ID> --paths "/index.html" "/site.webmanifest"
+   ```
+
+   O `--delete` remove arquivos antigos, mas os assets têm hash no nome; para rollback, mantenha o `dist` da versão anterior.
+
+### Exemplo B: Azure (Storage static website + Front Door)
+
+1. Conta de armazenamento com site estático e fallback da SPA:
+
+   ```bash
+   az storage account create -n plantao365webprd -g rg-plantao365 --sku Standard_LRS --allow-blob-public-access false
+   az storage blob service-properties update --account-name plantao365webprd \
+     --static-website --index-document index.html --404-document index.html
+   ```
+
+2. Front Door (Standard/Premium) com dois origin groups e rotas:
+
+   | Rota | Origin group | Cache |
+   | --- | --- | --- |
+   | `/api/*`, `/auth/*` | `origin-plantao.suaempresa.com` (API) | desabilitado; todos os métodos HTTP; encaminha cookies |
+   | `/*` | endpoint do site estático (`plantao365webprd.z6.web.core.windows.net`) | habilitado, compressão ligada |
+
+   Associe o domínio personalizado `plantao.suaempresa.com` com certificado gerenciado e adicione um *rule set* para `X-Content-Type-Options`, `X-Frame-Options` e `Referrer-Policy`.
+
+3. Publicar:
+
+   ```bash
+   az storage blob upload-batch -s apps/web/dist -d '$web' --account-name plantao365webprd \
+     --overwrite --content-cache-control "public,max-age=31536000,immutable"
+   az storage blob update -c '$web' -n index.html --account-name plantao365webprd --content-cache-control "no-cache"
+   az storage blob update -c '$web' -n site.webmanifest --account-name plantao365webprd \
+     --content-cache-control "no-cache" --content-type "application/manifest+json"
+   az afd endpoint purge -g rg-plantao365 --profile-name fd-plantao365 --endpoint-name plantao365 \
+     --content-paths "/index.html" "/site.webmanifest"
+   ```
+
+### Outros CDNs
+
+Qualquer CDN que cumpra a tabela de requisitos serve (Cloudflare, Fastly, Google Cloud CDN etc.). O ponto crítico é sempre o mesmo: rotear `/api/*` e `/auth/*` para a API sem cache e manter tudo no mesmo domínio.
+
+### Exemplo de publicação no CI (GitHub Actions)
+
+```yaml
+- uses: actions/setup-node@v4
+  with: { node-version: 22, cache: npm }
+- run: npm ci
+- run: npm run build -w @diovanibmotta/plantao365-shared && npm run build -w @diovanibmotta/plantao365-web
+- uses: aws-actions/configure-aws-credentials@v4
+  with:
+    role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}   # OIDC, sem chave de acesso fixa
+    aws-region: us-east-1
+- run: |
+    aws s3 sync apps/web/dist s3://plantao365-web-prd --delete --exclude index.html --exclude site.webmanifest --cache-control "public,max-age=31536000,immutable"
+    aws s3 cp apps/web/dist/index.html s3://plantao365-web-prd/index.html --cache-control no-cache --content-type text/html
+    aws s3 cp apps/web/dist/site.webmanifest s3://plantao365-web-prd/site.webmanifest --cache-control no-cache --content-type application/manifest+json
+    aws cloudfront create-invalidation --distribution-id ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }} --paths /index.html /site.webmanifest
+```
+
+## 3. Validação final
+
+```bash
+curl -fI https://plantao.suaempresa.com/                  # 200, SPA via CDN
+curl -fI https://plantao.suaempresa.com/my-schedule       # 200 (fallback da SPA)
+curl -f  https://origin-plantao.suaempresa.com/health     # API direto na origem
+```
+
+Abra a tela de login e entre pelo SSO (ou pelo acesso master, em [[Primeiro-Acesso]]). Se a sessão cair logo após o login, o CDN não está repassando cookies para `/auth/*` e `/api/*`.
 
 ## Atualização
 
-Altere as tags em `kustomization.yaml` e repita o passo 4. O Job de migração é imutável, por isso o `delete` antes do `apply`. O `apply` cria o Job junto com os Deployments (rolling update): se uma migração for incompatível com a versão anterior da API, reduza a API a 0 réplicas (`kubectl -n plantao365 scale deploy/plantao365-api --replicas=0`) antes de aplicar.
-
-## HTTPS e cookie de sessão
-
-Em `NODE_ENV=production` o cookie de sessão é `Secure`: o Ingress precisa terminar TLS e `APP_BASE_URL` deve usar `https://`.
+- **Frontend:** build, `sync` para o armazenamento e invalidação de `index.html`/`site.webmanifest`.
+- **API:** altere a tag em `kustomization.yaml` e repita o passo 4. O Job de migração é imutável, por isso o `delete` antes do `apply`. O `apply` cria o Job junto com o Deployment (rolling update): se uma migração for incompatível com a versão anterior da API, reduza a API a 0 réplicas (`kubectl -n plantao365 scale deploy/plantao365-api --replicas=0`) antes de aplicar.
+- Publique API e frontend na mesma versão (release).
 
 ## Backup
 
