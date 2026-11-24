@@ -1,1 +1,34 @@
-Welcome to the plantao365 wiki!
+# Plantão365
+
+Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do gestor, preferências e exceções dos membros, saldo de horas previsto x realizado e avisos por e-mail.
+
+![Calendário da equipe](images/schedule.png)
+
+## Implantação (self-hosted)
+
+1. [[Implantacao-Docker-Compose]]: subir PostgreSQL, API e web.
+2. [[Configuracao]]: todas as variáveis de ambiente.
+3. [[SSO-Entra-ID]]: registrar o app no Microsoft Entra ID.
+4. [[Primeiro-Acesso]]: master key, gestores iniciais, convites e convidados.
+5. [[Solucao-de-Problemas]]
+
+## Guia de uso
+
+- [[Guia-do-Gestor]]: equipe, feriados, férias, geração e publicação da escala, saldo e auditoria.
+- [[Guia-do-Membro]]: minha escala, calendário, trocas, saldo e preferências.
+
+## Regras de turno
+
+| Dia              | Turno        | Horas |
+| ---------------- | ------------ | ----- |
+| Dia útil         | 18h às 08h   | 14h   |
+| Fim de semana    | 08h às 08h   | 24h   |
+| Feriado          | 08h às 08h   | 24h   |
+| Férias coletivas | sem plantão  | 0h    |
+
+Fuso `America/Sao_Paulo`. O gestor ajusta os horários em **Escala > Horário dos plantões**.
+
+## Links
+
+- [Repositório](https://github.com/diovanibmotta/plantao365)
+- [Releases](https://github.com/diovanibmotta/plantao365/releases)

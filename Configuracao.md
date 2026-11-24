@@ -1,0 +1,40 @@
+# Configuração
+
+Toda a configuração é por variáveis de ambiente. Com Docker Compose, defina no `.env` (modelo: `.env.example`).
+
+## Variáveis da API
+
+| Variável | Obrigatória | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `NODE_ENV` | não | `development` | `development`, `test` ou `production` |
+| `PORT` | não | `3000` | porta da API |
+| `LOG_LEVEL` | não | `info` | `fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent` |
+| `APP_BASE_URL` | compose: sim | `http://localhost:5173` | URL pública do web (redirecionamentos e links dos e-mails) |
+| `DATABASE_URL` | sim | - | `postgres://usuario:senha@host:5432/banco` (no compose é montada a partir de `POSTGRES_*`) |
+| `MANAGER_EMAILS` | produção¹ | vazio | gestores iniciais, separados por vírgula |
+| `MASTER_USERNAME` / `MASTER_PASSWORD` | não¹ | vazio | master key: usuário e senha (12+ caracteres) |
+| `SESSION_TTL_SECONDS` | não | `28800` | duração da sessão (mínimo 60) |
+| `COOKIE_SECURE` | não | produção: `true` | atributo Secure do cookie de sessão |
+| `OIDC_ISSUER` | produção | - | `https://login.microsoftonline.com/<tenant-id>/v2.0` |
+| `OIDC_CLIENT_ID` | produção | - | ID do aplicativo no Entra ID |
+| `OIDC_CLIENT_SECRET` | produção | - | segredo do cliente |
+| `OIDC_REDIRECT_URI` | produção | - | `<URL pública>/auth/callback` |
+| `SMTP_HOST` | não | - | habilita o envio de e-mails |
+| `SMTP_PORT` | não | `587` | porta SMTP |
+| `SMTP_SECURE` | não | `false` | `true` para TLS implícito (porta 465) |
+| `SMTP_USER` / `SMTP_PASSWORD` | não | - | credenciais SMTP |
+| `SMTP_FROM` | com `SMTP_HOST` | - | remetente |
+
+¹ Em produção é preciso `MANAGER_EMAILS` **ou** a master key.
+
+## Somente no compose
+
+`POSTGRES_USER` (padrão `plantao360`), `POSTGRES_PASSWORD` (**obrigatória**), `POSTGRES_DB` (padrão `plantao360`) e `WEB_PORT` (padrão `8080`).
+
+## Pontos de atenção
+
+- **SSO é obrigatório em produção.** Com `NODE_ENV=production` a API não sobe sem as quatro variáveis `OIDC_*` (o log lista as ausentes), mesmo usando só a master key. Para testes sem Entra ID, use `NODE_ENV=development` ou preencha valores fictícios.
+- **Cookie Secure**: em produção o cookie só trafega por HTTPS. Para teste em HTTP local, `COOKIE_SECURE=false`.
+- **Senha do banco** com caracteres especiais deve ser URL-encoded, pois compõe a `DATABASE_URL`.
+- **SMTP**: sem `SMTP_HOST`, os e-mails apenas aparecem no log. Os envios passam por uma fila (`email_outbox`) com retentativas; nunca são enviados direto na requisição.
+- **Proxy**: o nginx do web repassa `/api` e `/auth` para a API (`API_UPSTREAM`, padrão `http://api:3000`). Healthchecks: API `/health`, web `/healthz`.
