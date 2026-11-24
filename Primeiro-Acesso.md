@@ -2,13 +2,21 @@
 
 ## Master key
 
-Acesso de bootstrap para o primeiro login, antes de o SSO estar pronto ou de existirem gestores.
+Acesso de bootstrap para o primeiro login, antes de o SSO estar pronto ou de existirem gestores. É também o único login em desenvolvimento sem SSO (não existe mais IdP simulado).
 
 1. Gere uma senha aleatória e guarde em um cofre:
 
    ```bash
    echo "sk-$(openssl rand -hex 24)"
    ```
+
+   No PowerShell:
+
+   ```powershell
+   "sk-" + -join ((1..24) | ForEach-Object { '{0:x2}' -f (Get-Random -Max 256) })
+   ```
+
+   O prefixo `sk-` é só convenção (a mesma da master key do LiteLLM); a API exige apenas 12+ caracteres.
 
 2. Defina no `.env` (os dois, ou nenhum): `MASTER_USERNAME` e `MASTER_PASSWORD` (12+ caracteres).
 3. Reinicie a API (`docker compose up -d`).

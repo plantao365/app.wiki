@@ -9,6 +9,7 @@
 | `403 {"error":"csrf"}` em chamadas diretas à API | falta o header | envie `X-Requested-With: plantao360` em POST/PATCH/DELETE |
 | `AADSTS50011` (redirect_uri) | URI diferente do registrado no Entra ID | iguale `OIDC_REDIRECT_URI` ao registro; ver [[SSO-Entra-ID]] |
 | Usuário entra mas só vê o calendário | entrou sem convite (`guest`) | cadastre-o em Equipe |
+| Tela de login diz "SSO não configurado" (e `/auth/login` dá 503) | sem `OIDC_*` fora de produção | entre pelo **Acesso master** ou preencha `OIDC_*`; ver [[SSO-Entra-ID]] |
 | Login master responde 429 | 5 falhas em 15 min | aguarde a janela esvaziar |
 | E-mails não chegam | sem `SMTP_HOST` (só log) ou SMTP incorreto | configure SMTP; veja `docker compose logs api` |
 | Erro de tabela inexistente | migrações não aplicadas | `docker compose run --rm api node dist/migrate.js up` |
