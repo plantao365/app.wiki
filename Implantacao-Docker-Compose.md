@@ -96,6 +96,6 @@ docker compose exec db pg_dump -U plantao360 plantao360 > backup.sql
 
 ## Imagem publicada
 
-A cada release a imagem da API é publicada em `ghcr.io/diovanibmotta/plantao365-api` (tags `X.Y.Z`, `X.Y`, `latest`). O web (nginx) é construído localmente pelo compose.
+A cada release a imagem da API é publicada em [`ghcr.io/diovanibmotta/plantao365-api`](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365-api) (tags `X.Y.Z`, `X.Y`, `latest`). O web (nginx) é construído localmente pelo compose. Para subir tudo em uma imagem só, veja [[Implantacao-Imagem-Unica]] ([`ghcr.io/diovanibmotta/plantao365`](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365)).
 
 Problemas comuns: veja [[Solucao-de-Problemas]].

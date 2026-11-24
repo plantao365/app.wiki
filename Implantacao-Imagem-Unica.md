@@ -17,9 +17,24 @@ usuário ──► proxy/balanceador com TLS (https://plantao.suaempresa.com)
                            └─ demais caminhos ───────► SPA (arquivos estáticos)
 ```
 
+## Imagens publicadas
+
+A cada release o CI publica no GitHub Container Registry:
+
+| Pacote | Conteúdo | Tags | Link |
+| --- | --- | --- | --- |
+| `ghcr.io/diovanibmotta/plantao365` | **imagem única**: API + front (esta página) | `X.Y.Z`, `X.Y`, `latest` | [diovanibmotta/plantao365/pkgs/container/plantao365](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365) |
+| `ghcr.io/diovanibmotta/plantao365-api` | somente API (front em CDN, ver [[Implantacao-Kubernetes]]) | `X.Y.Z`, `X.Y`, `latest` | [diovanibmotta/plantao365/pkgs/container/plantao365-api](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365-api) |
+
+Versões e histórico de tags: página de cada pacote acima e [Releases](https://github.com/diovanibmotta/plantao365/releases). Em produção, fixe uma versão (`X.Y.Z`) em vez de `latest`.
+
+```bash
+docker pull ghcr.io/diovanibmotta/plantao365:1.14.0
+```
+
 ## Imagem
 
-- Publicada a cada release em `ghcr.io/diovanibmotta/plantao365` (tags `X.Y.Z`, `X.Y`, `latest`).
+- Construída pelo `Dockerfile` da raiz do repositório.
 - Build local, a partir da raiz do repositório: `docker build -t plantao365 .`
 - O front fica em `/repo/web` (variável `WEB_DIST_DIR`, já definida na imagem). Arquivos em `/assets/` têm cache de 1 ano; `index.html` não é cacheado; rotas do React Router caem em `index.html`.
 - A imagem **não** inclui PostgreSQL nem TLS.
