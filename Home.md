@@ -29,7 +29,7 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 | Feriado          | 08h às 08h   | 24h   |
 | Férias coletivas | sem plantão  | 0h    |
 
-Fuso `America/Sao_Paulo`. O gestor ajusta os horários em **Escala > Horário dos plantões**.
+Fuso `America/Sao_Paulo`. O gestor ajusta os horários em **Escala > Horários dos plantões**.
 
 ## Links
 

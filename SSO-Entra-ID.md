@@ -26,7 +26,7 @@ Escopos solicitados: `openid`, `profile`, `email` e `User.Read` (Microsoft Graph
 ## Validação
 
 1. Abra a URL pública: a tela de login mostra **Entrar com Microsoft**.
-2. Entre com um e-mail pré-cadastrado em **Equipe** ou listado em `MANAGER_EMAILS`.
+2. Entre com um e-mail pré-cadastrado em **Membros** ou listado em `MANAGER_EMAILS`.
 
 ![Tela de login com SSO e acesso master](images/login-master.png)
 

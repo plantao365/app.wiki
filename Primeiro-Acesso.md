@@ -26,7 +26,7 @@ Acesso de bootstrap para o primeiro login, antes de o SSO estar pronto ou de exi
 
 Regras:
 
-- O usuário master é gestor, fica **fora do rodízio** e não aparece em Equipe.
+- O usuário master é gestor, fica **fora do rodízio** e não aparece em Membros.
 - Ações ficam na auditoria (`master.login` e demais).
 - Após **5 falhas em 15 minutos** o login master é bloqueado (HTTP 429) até a janela esvaziar.
 - Remover as variáveis desativa o acesso e encerra as sessões master. Recomendado após cadastrar os gestores reais.
@@ -34,22 +34,22 @@ Regras:
 
 ## Gestores iniciais
 
-A cada subida a API cria como gestores os e-mails de `MANAGER_EMAILS` que ainda não existem (usuários existentes não mudam). Os demais são cadastrados por um gestor em **Equipe**. Em produção é preciso `MANAGER_EMAILS` ou a master key.
+A cada subida a API cria como gestores os e-mails de `MANAGER_EMAILS` que ainda não existem (usuários existentes não mudam). Os demais são cadastrados por um gestor em **Membros**. Em produção é preciso `MANAGER_EMAILS` ou a master key.
 
 ## Convite
 
-Cadastrar um usuário em **Equipe > Pré-cadastrar membro** é o convite: ele entra via SSO com o papel atribuído e recebe um e-mail. A marca "Aguardando primeiro acesso" some quando ele entra.
+Cadastrar um usuário em **Membros > Novo membro** é o convite: ele entra via SSO com o papel atribuído e recebe um e-mail. A marca "Aguardando primeiro acesso" some quando ele entra.
 
-![Equipe](images/members.png)
+![Membros](images/members.png)
 
 ## Convidado (guest)
 
-Quem entra via SSO **sem convite** vira `guest`: só lê o calendário da escala publicada e os feriados; qualquer outra rota ou alteração responde 403. Um gestor pode convidá-lo depois (promove o mesmo usuário) ou rebaixar alguém para convidado em Equipe.
+Quem entra via SSO **sem convite** vira `guest`: só lê o calendário da escala publicada e os feriados; qualquer outra rota ou alteração responde 403. Um gestor pode convidá-lo depois (promove o mesmo usuário).
 
 ## Papéis
 
 | Papel | Acessa |
 | --- | --- |
-| `manager` (gestor) | tudo: Escala, Equipe, Feriados, Férias, Auditoria, além das telas de membro |
-| `member` (membro) | Minha escala, Calendário, Trocas, Saldo, Perfil |
+| `manager` (gestor) | tudo: Escala, Equipes, Membros, Feriados, Férias, Auditoria, além das telas de membro |
+| `member` (membro) | Plantão, Calendário, Trocas, Saldo, Perfil |
 | `guest` (convidado) | somente Calendário (escala publicada) e feriados |

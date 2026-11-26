@@ -2,18 +2,18 @@
 
 Fluxo típico: cadastrar equipe e feriados, registrar férias, gerar o rascunho, revisar, publicar e acompanhar o saldo.
 
-## 1. Equipe
+## 1. Membros
 
-Menu **Gestão > Equipe**. Lista nome, e-mail, papel, participação no rodízio e status.
+Menu **Gestão > Membros**. Lista nome, e-mail e situação, com busca e filtros por situação, acesso e equipe.
 
-![Equipe](images/members.png)
+![Membros](images/members.png)
 
-- **Pré-cadastrar membro**: informe nome e e-mail (é o convite; ver [[Primeiro-Acesso]]).
-- **Papel**: Gestor, Membro ou Convidado.
-- **Rodízio**: desmarque para quem não entra na escala (ex.: gestor).
-- **Desativar**: remove o usuário do rodízio. Se houver plantões futuros, o sistema avisa.
+- **Novo membro**: informe nome e e-mail (é o convite; ver [[Primeiro-Acesso]]) e, se quiser, vincule às equipes.
+- **Papel** (por equipe): Gestor ou Membro.
+- **Rodízio** (por equipe): desmarque para quem não entra na escala (ex.: gestor).
+- **Editar > Desativar**: a pessoa deixa de entrar em novas escalas e perde o acesso; o histórico é mantido. Se houver plantões futuros publicados, o sistema os lista.
 
-![Pré-cadastro](images/members-new.png)
+![Novo membro](images/members-new.png)
 
 ## 2. Feriados
 
@@ -21,7 +21,7 @@ Menu **Feriados**. Os feriados nacionais já vêm cadastrados; acrescente estadu
 
 ![Feriados](images/holidays.png)
 
-Ao criar, editar ou remover um feriado, o sistema avisa se há escalas afetadas e permite recalcular.
+Ao criar, editar ou excluir um feriado, o sistema avisa se há escalas afetadas e oferece **Recalcular horas** dos plantões publicados.
 
 ![Novo feriado](images/holidays-new.png)
 
@@ -32,30 +32,41 @@ Menu **Férias > Novas férias**. Tipos:
 - **Individual**: o membro não entra no rodízio no período.
 - **Coletiva**: ninguém tem plantão (0h).
 
+![Férias](images/vacations.png)
+
 ![Novas férias](images/vacations-new.png)
 
 ## 4. Gerar e publicar a escala
 
-Menu **Escala**.
+Menu **Escala**, com as abas **Escalas**, **Horários dos plantões**, **Exceções** e **Jornada de trabalho**. Em cada aba há uma listagem; **Novo …** e **Editar** abrem o formulário.
 
-1. **Horário dos plantões**: ajuste início e fim por tipo de dia (dia útil, fim de semana, feriado) e clique **Salvar horários**.
-2. **Jornada de trabalho**: defina os períodos em que todo o time está trabalhando (ex.: 08:00–12:00 e 13:30–18:00). Use **Adicionar período** / **Remover período** (até 6, em ordem e sem sobreposição) e clique **Salvar jornada**. Ela aparece sombreada nas visões **Semana** e **Dia** do **Calendário**, só em dias úteis sem feriado nem férias coletivas. Padrão: 08:00–12:00 e 13:30–18:00.
+1. **Horários dos plantões**: início e fim por dia da semana e feriado. Vale para os próximos rascunhos.
 
-![Horário dos plantões e jornada de trabalho](images/work-hours.png)
+![Horários dos plantões](images/shift-times.png)
 
-3. **Gerar escala**: informe *De* e *Até* e clique **Gerar rascunho**. O rodízio é determinístico e equilibrado pela disponibilidade de cada membro (exceções e preferências são respeitadas). Só rascunhos bloqueiam nova geração sobreposta. Detalhes e fluxogramas em [[Geracao-da-Escala]].
-4. **Pesquisar escalas**: filtre por situação (Rascunho/Publicada) e por data; **Alterar** abre o editor.
+2. **Exceções**: datas especiais (ex.: 24/12 e 31/12) com horário ou jornada fora do padrão.
+3. **Jornada de trabalho**: períodos em que todo o time está trabalhando (ex.: 08:00–12:00 e 13:30–18:00), sem sobreposição. Aparece sombreada nas visões **Semana** e **Dia** do **Calendário**.
 
-![Escala: lista e gerar](images/schedule-admin-draft.png)
+![Jornada de trabalho](images/work-hours.png)
 
-5. No editor, o calendário mostra quem está em cada dia. Troque o responsável de um dia quando necessário.
-6. **Publicar escala** torna o rascunho oficial e dispara os avisos por e-mail. Se houver dias sem responsável, o sistema pede confirmação. **Descartar rascunho** exclui (só rascunho pode ser excluído).
+4. Na aba **Escalas**, clique **Gerar escala**, informe *De* e *Até* e clique **Gerar rascunho**. O rodízio é determinístico e equilibrado pela disponibilidade de cada membro (férias, exceções e preferências são respeitadas). Só rascunhos bloqueiam nova geração sobreposta. Detalhes e fluxogramas em [[Geracao-da-Escala]].
+
+![Gerar escala](images/schedule-generate.png)
+
+5. A listagem permite filtrar por situação (Rascunho/Publicada) e por data; **Abrir** mostra a escala. A coluna **Status** sinaliza conflitos.
+
+![Lista de escalas](images/schedule-admin-draft.png)
+
+6. No editor, cada linha é um dia: troque o **Responsável** quando necessário.
+7. **Publicar escala** torna o rascunho oficial e dispara os avisos por e-mail. Se houver dias sem responsável, o sistema pede confirmação. **Descartar rascunho** exclui (só rascunho pode ser excluído). Em escala publicada, cada alteração exige motivo e o membro é notificado.
 
 ![Rascunho no editor](images/schedule-admin-editor.png)
 
 Escala publicada fica visível para todos em **Calendário**.
 
 ![Calendário publicado](images/schedule.png)
+
+Para gerar o relatório ou exportar os dados de uma escala, veja [[Relatorio-PDF-e-CSV]].
 
 ## 5. Trocas
 

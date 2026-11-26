@@ -1,10 +1,10 @@
 # Guia do membro
 
-Entre pela URL do sistema com **Entrar com Microsoft**. O menu lateral mostra **Minha escala**, **Calendário**, **Trocas** e **Saldo**; a foto e o nome no rodapé abrem o **Perfil**.
+Entre pela URL do sistema com **Entrar com Microsoft**. O menu lateral mostra **Plantão**, **Calendário**, **Trocas** e **Saldo**; a foto e o nome no rodapé abrem o **Perfil**.
 
 ## Calendário
 
-Toda a equipe (escala publicada), em três visões: **Mês**, **Semana** e **Dia**. Seu plantão aparece destacado; feriados e férias coletivas ficam em destaque. Use **Membro** para filtrar por pessoa, ou marque **Meus plantões** para ver só os seus (some o filtro por membro enquanto estiver marcado; não aparece para convidados). Na visão **Mês**, os dias sem plantão seu ficam esmaecidos, só com o número; em **Semana** e **Dia** aparecem apenas os seus blocos. Use as setas para mudar de mês, semana ou dia; **Hoje** volta à data atual.
+Toda a equipe (escala publicada), em três visões: **Mês**, **Semana** e **Dia**. Seu plantão aparece destacado; feriados e férias coletivas ficam em destaque. Filtre por **Membro** (a opção **Eu** mostra só os seus plantões) e por **Status** (realizado ou pendente). Clicar em uma pessoa na visão **Mês** abre o cartão de contato. Use as setas para mudar de mês, semana ou dia; **Hoje** volta à data atual.
 
 - **Mês**: as horas aparecem ao lado do nome (`+1` = termina no dia seguinte).
 - **Semana** e **Dia**: grade de 00h a 24h com um bloco por plantão (pessoa, faixa de horas no dia e duração). Plantão que passa da meia-noite é dividido entre os dois dias, com a indicação "continua no dia seguinte" ou "continuação do dia anterior". A faixa sombreada é a **jornada de trabalho** do time (ex.: 08:00–12:00 e 13:30–18:00), definida pelo gestor, que aparece só em dias úteis.
@@ -15,15 +15,15 @@ Toda a equipe (escala publicada), em três visões: **Mês**, **Semana** e **Dia
 
 ![Calendário: visão diária](images/schedule-day.png)
 
-## Minha escala
+## Plantão
 
 Lista dos seus plantões em **Próximos** e **Anteriores**, com o total de horas dos próximos 30 dias e filtro por ano. Em cada plantão futuro você pode **solicitar troca**.
 
-![Minha escala](images/my-schedule.png)
+![Plantão](images/my-schedule.png)
 
 ## Trocas
 
-1. Em **Minha escala**, escolha o plantão e solicite a troca com um colega.
+1. Em **Plantão**, escolha o plantão e solicite a troca com um colega.
 2. O colega vê o pedido em **Trocas > Recebidas** e **aceita** ou **recusa**.
 3. Aceito, o pedido vai para aprovação do gestor.
 4. Você acompanha em **Enviadas** e pode **cancelar** enquanto estiver em aberto.
@@ -40,7 +40,7 @@ Horas **previstas** x **realizadas** por mês e total do ano, com detalhe por pl
 
 ## Perfil: preferências e exceções
 
-Em **Perfil** (clique na foto/nome no rodapé do menu):
+Em **Perfil** (clique na foto/nome no rodapé do menu), nas abas **Perfil** (telefone, crachá e lembretes), **Preferências** e **Exceções**:
 
 - **Preferências** (brandas): dias da semana a evitar e máximo de plantões consecutivos. O rodízio tenta respeitar, sem garantia.
 - **Exceções**: períodos de indisponibilidade (férias, folga, outro). O rodízio não escala você nesses dias.

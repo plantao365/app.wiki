@@ -13,5 +13,6 @@
 **Guia de uso**
 
 - [[Guia-do-Gestor]]
+- [[Relatorio-PDF-e-CSV]]
 - [[Guia-do-Membro]]
 - [[Geracao-da-Escala]]
