@@ -18,6 +18,7 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 
 - [[Guia-do-Gestor]]: equipe, feriados, férias, geração e publicação da escala, saldo e auditoria.
 - [[Guia-do-Membro]]: minha escala, calendário, trocas, saldo e preferências.
+- [[Geracao-da-Escala]]: como o rodízio aplica férias, exceções e horários e escolhe o responsável de cada dia.
 
 ## Regras de turno
 

@@ -43,7 +43,7 @@ Menu **Escala**.
 
 ![Horário dos plantões e jornada de trabalho](images/work-hours.png)
 
-3. **Gerar escala**: informe *De* e *Até* e clique **Gerar rascunho**. O rodízio é determinístico e equilibrado pela disponibilidade de cada membro (exceções e preferências são respeitadas). Só rascunhos bloqueiam nova geração sobreposta.
+3. **Gerar escala**: informe *De* e *Até* e clique **Gerar rascunho**. O rodízio é determinístico e equilibrado pela disponibilidade de cada membro (exceções e preferências são respeitadas). Só rascunhos bloqueiam nova geração sobreposta. Detalhes e fluxogramas em [[Geracao-da-Escala]].
 4. **Pesquisar escalas**: filtre por situação (Rascunho/Publicada) e por data; **Alterar** abre o editor.
 
 ![Escala: lista e gerar](images/schedule-admin-draft.png)

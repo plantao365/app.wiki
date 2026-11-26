@@ -14,3 +14,4 @@
 
 - [[Guia-do-Gestor]]
 - [[Guia-do-Membro]]
+- [[Geracao-da-Escala]]
