@@ -2,7 +2,39 @@
 
 Fluxo típico: cadastrar equipe e feriados, registrar férias, gerar o rascunho, revisar, publicar e acompanhar o saldo.
 
-## 1. Membros
+## 1. Equipes
+
+Menu **Gestão > Equipes**. Cada equipe tem membros, escalas e horários próprios. A lista mostra nome, gestores e dashboard, com busca por equipe ou gestor e filtro **Com ou sem dashboard**. Gestores veem as equipes em que participam; o acesso master vê todas.
+
+![Equipes](images/teams.png)
+
+A equipe em que você está trabalhando aparece marcada como **Em exibição**. Para trocar, use o seletor **Equipe** no rodapé do menu lateral.
+
+### Criar, editar e excluir
+
+Clique **Nova equipe** ou **Editar**:
+
+- **Nome da equipe** (obrigatório, sem repetir).
+- **URL do dashboard** (opcional, começando com `http://` ou `https://`): vira o link **Abrir dashboard** na lista.
+- **Ícone** (opcional): clique de novo no ícone escolhido para voltar à inicial do nome.
+
+Quem cria a equipe passa a ser gestor dela (exceto o acesso master). Em **Excluir**, a equipe e os vínculos dos membros deixam de existir, sem desfazer. A **Equipe principal** e equipes que já têm escalas não podem ser excluídas.
+
+![Editar equipe](images/teams-edit.png)
+
+### Membros da equipe
+
+Abra por **Membros** na lista ou **Gerenciar membros** no formulário.
+
+- **Vincular**: no fim da lista, escolha uma pessoa já cadastrada em **Membros**, defina o papel (**Membro** ou **Gestor**) e o **Rodízio**, e clique **Vincular**.
+- **Papel** e **Rodízio**: a alteração é salva na hora e vale só para esta equipe.
+- **Perfil**: mostra e-mail, crachá, telefone, preferências e exceções futuras da pessoa.
+- **Desvincular**: tira a pessoa da equipe. Não é permitido se ela tiver plantões nas escalas da equipe.
+- O último gestor ativo da equipe não pode ser desvinculado nem rebaixado.
+
+![Membros da equipe](images/teams-members.png)
+
+## 2. Membros
 
 Menu **Gestão > Membros**. Lista nome, e-mail e situação, com busca e filtros por situação, acesso e equipe.
 
@@ -15,7 +47,7 @@ Menu **Gestão > Membros**. Lista nome, e-mail e situação, com busca e filtros
 
 ![Novo membro](images/members-new.png)
 
-## 2. Feriados
+## 3. Feriados
 
 Menu **Feriados**. Os feriados nacionais já vêm cadastrados; acrescente estaduais e municipais com **Novo feriado**. Feriado conta como plantão de 24h.
 
@@ -25,7 +57,7 @@ Ao criar, editar ou excluir um feriado, o sistema avisa se há escalas afetadas 
 
 ![Novo feriado](images/holidays-new.png)
 
-## 3. Férias
+## 4. Férias
 
 Menu **Férias > Novas férias**. Tipos:
 
@@ -36,7 +68,7 @@ Menu **Férias > Novas férias**. Tipos:
 
 ![Novas férias](images/vacations-new.png)
 
-## 4. Gerar e publicar a escala
+## 5. Gerar e publicar a escala
 
 Menu **Escala**, com as abas **Escalas**, **Horários dos plantões**, **Exceções** e **Jornada de trabalho**. Em cada aba há uma listagem; **Novo …** e **Editar** abrem o formulário.
 
@@ -68,13 +100,13 @@ Escala publicada fica visível para todos em **Calendário**.
 
 Para gerar o relatório ou exportar os dados de uma escala, veja [[Relatorio-PDF-e-CSV]].
 
-## 5. Trocas
+## 6. Trocas
 
 Menu **Trocas**. A aba **Aprovação** lista pedidos entre membros já aceitos pela outra parte, aguardando o gestor: **Aprovar** ou **Rejeitar** (com motivo opcional). **Histórico** mostra os encerrados.
 
 ![Trocas](images/swaps.png)
 
-## 6. Saldo de horas
+## 7. Saldo de horas
 
 Menu **Saldo**, com abas **Meu saldo**, **Equipe** e **Ajustes**. Mostra previsto x realizado por mês e acumulado do ano, com detalhe por plantão. Em **Ajustes** o gestor lança correções com justificativa.
 
