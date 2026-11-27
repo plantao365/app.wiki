@@ -6,7 +6,7 @@ Para quem administra a instância. Visão geral em [[Plugins]].
 
 ## Usar a loja
 
-1. Em **Gestão › Plugins › Chaves**, cadastre a chave pública do publicador (a da loja oficial já vem no app, quando publicada).
+1. Em **Configuração › Plugins › Chaves**, cadastre a chave pública do publicador (a da loja oficial já vem no app, quando publicada).
 2. Em **Loja**, abra o plugin, escolha a versão e clique em **Instalar**. Versões incompatíveis com o kernel ficam indisponíveis.
 3. Na tela do plugin, ajuste a configuração e marque **Habilitado**. Quem já está com o app aberto precisa recarregar a página.
 

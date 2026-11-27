@@ -67,11 +67,11 @@ flowchart LR
 
 O pacote `<id>-<versão>.p365` é um JSON compactado com gzip contendo o formato, o manifesto e os arquivos em base64 (`server/`, `web/`, `migrations/`). Limites: 10 MB compactado e 50 MB descompactado.
 
-A assinatura (`.p365.sig`) é **Ed25519** sobre os bytes do pacote. A API aceita o pacote se uma destas chaves validar a assinatura: a da loja oficial (embutida no app), as cadastradas em **Gestão › Plugins › Chaves** ou as de `PLUGIN_PUBLIC_KEYS`. Sem nenhuma, a instalação é recusada. A conferência acontece só no install: remover uma chave não afeta plugins já instalados.
+A assinatura (`.p365.sig`) é **Ed25519** sobre os bytes do pacote. A API aceita o pacote se uma destas chaves validar a assinatura: a da loja oficial (embutida no app), as cadastradas em **Configuração › Plugins › Chaves** ou as de `PLUGIN_PUBLIC_KEYS`. Sem nenhuma, a instalação é recusada. A conferência acontece só no install: remover uma chave não afeta plugins já instalados.
 
 ## Loja
 
-A tela **Gestão › Plugins** tem as abas **Instalados**, **Loja** e **Chaves**. A loja é estática: um `catalog.json` com os pacotes ao lado, servido por HTTPS.
+A tela **Configuração › Plugins** tem as abas **Instalados**, **Loja** e **Chaves**. A loja é estática: um `catalog.json` com os pacotes ao lado, servido por HTTPS.
 
 ```mermaid
 sequenceDiagram

@@ -83,7 +83,7 @@ npx plantao-plugin keygen --out ~/.plantao365              # só na primeira vez
 npx plantao-plugin sign meu-plugin-0.1.0.p365 --key ~/.plantao365/plugin-signing.pem
 ```
 
-O `keygen` imprime a chave **pública**: um gestor a cadastra em **Gestão › Plugins › Chaves** (ou ela vai em `PLUGIN_PUBLIC_KEYS`). A privada (`plugin-signing.pem`) fica fora do repositório: quem a possui consegue executar código nas instâncias que confiam nela.
+O `keygen` imprime a chave **pública**: um gestor a cadastra em **Configuração › Plugins › Chaves** (ou ela vai em `PLUGIN_PUBLIC_KEYS`). A privada (`plugin-signing.pem`) fica fora do repositório: quem a possui consegue executar código nas instâncias que confiam nela.
 
 ## 6. Instalar e habilitar
 
@@ -91,7 +91,7 @@ O `keygen` imprime a chave **pública**: um gestor a cadastra em **Gestão › P
 npx plantao-plugin install meu-plugin-0.1.0.p365 --url https://plantao.exemplo --token "$PLANTAO365_PLUGIN_TOKEN"
 ```
 
-O `install` lê o `.sig` ao lado do pacote e usa o `PLUGIN_INSTALL_TOKEN` do servidor. Sem token, um gestor envia o `.p365` e o `.sig` em **Instalar de arquivo**. Depois, abra o plugin em **Gestão › Plugins**, configure e marque **Habilitado**. Quem já está com o app aberto precisa recarregar a página para ver telas e menus.
+O `install` lê o `.sig` ao lado do pacote e usa o `PLUGIN_INSTALL_TOKEN` do servidor. Sem token, um gestor envia o `.p365` e o `.sig` em **Instalar de arquivo**. Depois, abra o plugin em **Configuração › Plugins**, configure e marque **Habilitado**. Quem já está com o app aberto precisa recarregar a página para ver telas e menus.
 
 ## 7. Atualizar
 
