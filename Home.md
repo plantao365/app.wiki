@@ -20,6 +20,13 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 - [[Guia-do-Membro]]: minha escala, calendário, trocas, saldo e preferências.
 - [[Geracao-da-Escala]]: como o rodízio aplica férias, exceções e horários e escolhe o responsável de cada dia.
 
+## Plugins (a partir da 2.0.0)
+
+- [[Plugins]]: arquitetura, ciclo de vida e pacote assinado.
+- [[Plugins-Guia-do-Autor]]: criar, assinar e instalar um plugin.
+- [[Plugins-Contrato]]: `PluginContext`, front, identidade visual e versionamento.
+- [[Plugins-Operacao]]: configuração, API de administração, réplicas e solução de problemas.
+
 ## Regras de turno
 
 | Dia              | Turno        | Horas |

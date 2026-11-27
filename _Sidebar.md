@@ -16,3 +16,10 @@
 - [[Relatorio-PDF-e-CSV]]
 - [[Guia-do-Membro]]
 - [[Geracao-da-Escala]]
+
+**Plugins (2.0.0)**
+
+- [[Plugins]]
+- [[Plugins-Guia-do-Autor]]
+- [[Plugins-Contrato]]
+- [[Plugins-Operacao]]
