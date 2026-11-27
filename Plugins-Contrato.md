@@ -6,7 +6,7 @@ Contrato do kernel **1.1.0**, nos pacotes `@diovanibmotta/plantao365-plugin-sdk`
 
 | Campo | Descrição |
 | --- | --- |
-| `id` | minúsculas, números e hífen, começando por letra (2 a 40 caracteres) |
+| `id` | minúsculas, números e hífen, começando por letra (2 a 40 caracteres); reservados: `catalog`, `keys`, `manifest`, `store`, `upload` |
 | `name`, `version`, `description` | nome exibido, semver e descrição (até 500 caracteres) |
 | `kernelApi` | faixa aceita, sempre `^MAJOR.MINOR.PATCH` |
 | `guestReadPaths` | rotas do plugin que o convidado pode ler (GET/HEAD), ex.: `/contacts/:id`; até 20 |

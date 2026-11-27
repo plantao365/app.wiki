@@ -23,8 +23,6 @@ cd meu-plugin
 npm install
 ```
 
-Confira no `package.json` gerado se as versões do `plugin-sdk` e do `web-sdk` correspondem à versão publicada que você usa.
-
 | Arquivo | Papel |
 | --- | --- |
 | `plantao365.plugin.json` | manifesto |
@@ -85,7 +83,7 @@ npx plantao-plugin keygen --out ~/.plantao365              # só na primeira vez
 npx plantao-plugin sign meu-plugin-0.1.0.p365 --key ~/.plantao365/plugin-signing.pem
 ```
 
-O `keygen` imprime a chave **pública**, que vai em `PLUGIN_PUBLIC_KEYS` no servidor. A privada (`plugin-signing.pem`) fica fora do repositório: quem a possui consegue executar código nas instâncias que confiam nela.
+O `keygen` imprime a chave **pública**: um gestor a cadastra em **Gestão › Plugins › Chaves** (ou ela vai em `PLUGIN_PUBLIC_KEYS`). A privada (`plugin-signing.pem`) fica fora do repositório: quem a possui consegue executar código nas instâncias que confiam nela.
 
 ## 6. Instalar e habilitar
 
@@ -93,11 +91,15 @@ O `keygen` imprime a chave **pública**, que vai em `PLUGIN_PUBLIC_KEYS` no serv
 npx plantao-plugin install meu-plugin-0.1.0.p365 --url https://plantao.exemplo --token "$PLANTAO365_PLUGIN_TOKEN"
 ```
 
-O `install` lê o `.sig` ao lado do pacote e usa o `PLUGIN_INSTALL_TOKEN` do servidor. Depois, entre com a **master key**, abra **Gestão › Plugins**, configure e marque **Habilitado**. Quem já está com o app aberto precisa recarregar a página para ver telas e menus.
+O `install` lê o `.sig` ao lado do pacote e usa o `PLUGIN_INSTALL_TOKEN` do servidor. Sem token, um gestor envia o `.p365` e o `.sig` em **Instalar de arquivo**. Depois, abra o plugin em **Gestão › Plugins**, configure e marque **Habilitado**. Quem já está com o app aberto precisa recarregar a página para ver telas e menus.
 
 ## 7. Atualizar
 
 Suba a `version` no manifesto, repita build, pack, sign e install. Com o plugin habilitado, a nova versão entra na hora, sem reiniciar a API. Se ela falhar ao ativar, o plugin fica `failed`: instale um pacote corrigido e habilite de novo.
+
+## 8. Distribuir pela loja
+
+Com `plantao-plugin catalog` o pacote assinado entra no índice de uma loja: veja [[Plugins-Operacao]]. Na loja oficial, a publicação passa por revisão e é assinada com a chave da loja.
 
 ## Checklist de publicação
 
