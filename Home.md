@@ -40,7 +40,7 @@ Fuso `America/Sao_Paulo`. O gestor ajusta os horários em **Escala > Horários d
 
 ## Links
 
-- [Repositório](https://github.com/diovanibmotta/plantao365)
-- [Releases](https://github.com/diovanibmotta/plantao365/releases)
-- Imagem única (API + front): [ghcr.io/diovanibmotta/plantao365](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365)
-- Imagem da API: [ghcr.io/diovanibmotta/plantao365-api](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365-api)
+- [Repositório](https://github.com/plantao365/app)
+- [Releases](https://github.com/plantao365/app/releases)
+- Imagem única (API + front): [ghcr.io/diovanibmotta/plantao365](https://github.com/users/diovanibmotta/packages/container/package/plantao365)
+- Imagem da API: [ghcr.io/diovanibmotta/plantao365-api](https://github.com/users/diovanibmotta/packages/container/package/plantao365-api)

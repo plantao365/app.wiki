@@ -16,8 +16,8 @@ Guia para subir o Plantão365 localmente com PostgreSQL, API e web.
 1. Clone o repositório e entre na pasta:
 
    ```bash
-   git clone https://github.com/diovanibmotta/plantao365.git
-   cd plantao365
+   git clone https://github.com/plantao365/app.git
+   cd app
    ```
 
 2. Crie o `.env` a partir do exemplo:
@@ -98,6 +98,6 @@ docker compose exec db pg_dump -U plantao360 plantao360 > backup.sql
 
 ## Imagem publicada
 
-A cada release a imagem da API é publicada em [`ghcr.io/diovanibmotta/plantao365-api`](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365-api) (tags `X.Y.Z`, `X.Y`, `latest`). O web (nginx) é construído localmente pelo compose. Para subir tudo em uma imagem só, veja [[Implantacao-Imagem-Unica]] ([`ghcr.io/diovanibmotta/plantao365`](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365)).
+A cada release a imagem da API é publicada em [`ghcr.io/diovanibmotta/plantao365-api`](https://github.com/users/diovanibmotta/packages/container/package/plantao365-api) (tags `X.Y.Z`, `X.Y`, `latest`). O web (nginx) é construído localmente pelo compose. Para subir tudo em uma imagem só, veja [[Implantacao-Imagem-Unica]] ([`ghcr.io/diovanibmotta/plantao365`](https://github.com/users/diovanibmotta/packages/container/package/plantao365)).
 
 Problemas comuns: veja [[Solucao-de-Problemas]].

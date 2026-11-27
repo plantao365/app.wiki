@@ -8,7 +8,7 @@ A implantação tem duas partes:
 
 | Parte | Onde roda | Como |
 | --- | --- | --- |
-| **API** | cluster Kubernetes | manifests Kustomize em [`deploy/k8s`](https://github.com/diovanibmotta/plantao365/tree/main/deploy/k8s) |
+| **API** | cluster Kubernetes | manifests Kustomize em [`deploy/k8s`](https://github.com/plantao365/app/tree/main/deploy/k8s) |
 | **Frontend** (SPA) | CDN (de sua preferência) | arquivos estáticos de `apps/web/dist` |
 | **PostgreSQL** | fora dos manifests | serviço gerenciado ou operador (ex.: CloudNativePG) |
 
@@ -37,7 +37,7 @@ usuário ──► CDN (https://plantao.suaempresa.com)
 
 - Cluster Kubernetes com Ingress controller e cert-manager (ou certificado TLS próprio para o host de origem).
 - PostgreSQL 17 acessível pelo cluster, com banco e usuário criados.
-- Imagem da API: [`ghcr.io/diovanibmotta/plantao365-api`](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365-api) (publicada a cada release). A imagem única, com API + front, está em [`ghcr.io/diovanibmotta/plantao365`](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365) ([[Implantacao-Imagem-Unica]]).
+- Imagem da API: [`ghcr.io/diovanibmotta/plantao365-api`](https://github.com/users/diovanibmotta/packages/container/package/plantao365-api) (publicada a cada release). A imagem única, com API + front, está em [`ghcr.io/diovanibmotta/plantao365`](https://github.com/users/diovanibmotta/packages/container/package/plantao365) ([[Implantacao-Imagem-Unica]]).
 - Um CDN (seção 2) e um domínio público apontando para ele.
 
 ### Passo a passo

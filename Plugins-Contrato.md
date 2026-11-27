@@ -91,7 +91,7 @@ O lint de estilo reprova no build e o kernel confere de novo no install:
 - redefinição de token;
 - `@import`, `@font-face` e `url()` remoto.
 
-Pacote com front sem `styleCheck: "passed"` é recusado. Checklist completo no [README do web-sdk](https://github.com/diovanibmotta/plantao365/blob/main/packages/web-sdk/README.md).
+Pacote com front sem `styleCheck: "passed"` é recusado. Checklist completo no [README do web-sdk](https://github.com/plantao365/app/blob/main/packages/web-sdk/README.md).
 
 ## Versionamento (`KERNEL_API_VERSION`)
 

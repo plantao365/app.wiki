@@ -130,7 +130,7 @@ Reinstalar a mesma versão só é aceito com conteúdo idêntico (`version_confl
 
 ## Diferenças em relação à ADR e ao plano original
 
-A [ADR 0001](https://github.com/diovanibmotta/plantao365/blob/main/docs/adr/0001-microkernel-plugins.md) registra a decisão. O que foi entregue difere nestes pontos; vale esta wiki:
+A [ADR 0001](https://github.com/plantao365/app/blob/main/docs/adr/0001-microkernel-plugins.md) registra a decisão. O que foi entregue difere nestes pontos; vale esta wiki:
 
 | Planejado | Entregue |
 | --- | --- |

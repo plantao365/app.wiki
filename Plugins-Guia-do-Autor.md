@@ -1,6 +1,6 @@
 # Plugins: guia do autor
 
-Passo a passo para criar um plugin. Referência completa em [[Plugins-Contrato]]; exemplo real em [plantao365-plugin-emergency-contacts](https://github.com/diovanibmotta/plantao365-plugin-emergency-contacts) (tabela própria, listagem e formulário, item de menu, slot no perfil, assinante de evento e job).
+Passo a passo para criar um plugin. Referência completa em [[Plugins-Contrato]]; exemplo real em [plugin-emergency-contacts](https://github.com/plantao365/plugin-emergency-contacts) (tabela própria, listagem e formulário, item de menu, slot no perfil, assinante de evento e job).
 
 ## 1. Pré-requisitos
 

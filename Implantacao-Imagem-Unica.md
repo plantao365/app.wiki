@@ -25,10 +25,10 @@ A cada release o CI publica no GitHub Container Registry:
 
 | Pacote | Conteúdo | Tags | Link |
 | --- | --- | --- | --- |
-| `ghcr.io/diovanibmotta/plantao365` | **imagem única**: API + front (esta página) | `X.Y.Z`, `X.Y`, `latest` | [diovanibmotta/plantao365/pkgs/container/plantao365](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365) |
-| `ghcr.io/diovanibmotta/plantao365-api` | somente API (front em CDN, ver [[Implantacao-Kubernetes]]) | `X.Y.Z`, `X.Y`, `latest` | [diovanibmotta/plantao365/pkgs/container/plantao365-api](https://github.com/diovanibmotta/plantao365/pkgs/container/plantao365-api) |
+| `ghcr.io/diovanibmotta/plantao365` | **imagem única**: API + front (esta página) | `X.Y.Z`, `X.Y`, `latest` | [diovanibmotta/plantao365/pkgs/container/plantao365](https://github.com/users/diovanibmotta/packages/container/package/plantao365) |
+| `ghcr.io/diovanibmotta/plantao365-api` | somente API (front em CDN, ver [[Implantacao-Kubernetes]]) | `X.Y.Z`, `X.Y`, `latest` | [diovanibmotta/plantao365/pkgs/container/plantao365-api](https://github.com/users/diovanibmotta/packages/container/package/plantao365-api) |
 
-Versões e histórico de tags: página de cada pacote acima e [Releases](https://github.com/diovanibmotta/plantao365/releases). Em produção, fixe uma versão (`X.Y.Z`) em vez de `latest`.
+Versões e histórico de tags: página de cada pacote acima e [Releases](https://github.com/plantao365/app/releases). Em produção, fixe uma versão (`X.Y.Z`) em vez de `latest`.
 
 ```bash
 docker pull ghcr.io/diovanibmotta/plantao365:1.14.0
