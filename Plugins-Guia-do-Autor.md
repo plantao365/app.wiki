@@ -91,15 +91,15 @@ O `keygen` imprime a chave **pública**: um gestor a cadastra em **Configuraçã
 npx plantao-plugin install meu-plugin-0.1.0.p365 --url https://plantao.exemplo --token "$PLANTAO365_PLUGIN_TOKEN"
 ```
 
-O `install` lê o `.sig` ao lado do pacote e usa o `PLUGIN_INSTALL_TOKEN` do servidor. Sem token, um gestor envia o `.p365` e o `.sig` em **Instalar de arquivo**. Depois, abra o plugin em **Configuração › Plugins**, configure e marque **Habilitado**. Quem já está com o app aberto precisa recarregar a página para ver telas e menus.
+O `install` lê o `.sig` ao lado do pacote e usa o `PLUGIN_INSTALL_TOKEN` do servidor. Sem token, um gestor envia o `.p365` e o `.sig` em **Instalar de arquivo**, que avisa do risco e pede confirmação. Depois, abra o plugin em **Configuração › Plugins**, configure e marque **Habilitado**. Quem já está com o app aberto precisa recarregar a página para ver telas e menus.
 
 ## 7. Atualizar
 
 Suba a `version` no manifesto, repita build, pack, sign e install. Com o plugin habilitado, a nova versão entra na hora, sem reiniciar a API. Se ela falhar ao ativar, o plugin fica `failed`: instale um pacote corrigido e habilite de novo.
 
-## 8. Distribuir pela loja
+## 8. Distribuir
 
-Com `plantao-plugin catalog` o pacote assinado entra no índice de uma loja: veja [[Plugins-Operacao]]. Na loja oficial, a publicação passa por revisão e é assinada com a chave da loja.
+A loja está desligada até a v3 ([#73](https://github.com/plantao365/app/issues/73)). Entregue o `.p365`, o `.sig` e a chave pública a quem administra a instância, que instala manualmente (veja [[Plugins-Operacao]]).
 
 ## Checklist de publicação
 

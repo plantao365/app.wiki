@@ -6,7 +6,7 @@ Um plugin adiciona telas, menus, tabelas, endpoints, assinantes de evento, jobs 
 
 - [[Plugins-Guia-do-Autor]]: criar, empacotar, assinar e instalar um plugin.
 - [[Plugins-Contrato]]: `PluginContext`, hooks, front, identidade visual e versionamento.
-- [[Plugins-Operacao]]: loja, chaves, configuração do servidor, API de administração, réplicas e solução de problemas.
+- [[Plugins-Operacao]]: instalação, chaves, configuração do servidor, API de administração, réplicas e solução de problemas.
 
 Premissas: plugins são **código confiável**, sem sandbox (rodam no processo da API, com acesso ao banco), e cada instância tem o seu conjunto de plugins. A assinatura obrigatória garante a origem do pacote, não limita o que ele faz.
 
@@ -24,8 +24,6 @@ flowchart LR
     CLI[plantao-plugin<br/>build, pack, sign] --> PKG[pacote .p365 + .sig]
   end
   PKG -->|POST /api/plugins| REG
-  PKG -->|plantao-plugin catalog| LOJA[(loja: catalog.json<br/>e pacotes)]
-  LOJA -->|HTTPS| REG
 
   subgraph api[API]
     REG[PluginRegistry] --> DISP["dispatcher<br/>/api/extensions/&lt;id&gt;"]
@@ -54,7 +52,7 @@ flowchart LR
 | Peça | Onde | Papel |
 | --- | --- | --- |
 | `PluginRegistry` | `apps/api/src/plugins/registry.ts` | instala, ativa, desativa e remove; guarda em memória o que cada plugin registrou |
-| Loja | `apps/api/src/plugins/store.ts` | lê o catálogo e baixa a versão escolhida |
+| Loja | `apps/api/src/plugins/store.ts` | lê o catálogo e baixa a versão escolhida (desligada até a v3) |
 | Chaves confiáveis | `apps/api/src/plugins/keys.ts` | chaves de publicadores cadastradas na tela |
 | Dispatcher | `apps/api/src/plugins/router.ts` | encaminha `/api/extensions/<id>/...` para o router do plugin ativo; senão, 404 `plugin_not_found` |
 | Fan-out de eventos | `events/consumer.ts` + `plugins/deliveries.ts` | uma entrega por plugin assinante, com tentativas próprias |
@@ -67,11 +65,15 @@ flowchart LR
 
 O pacote `<id>-<versão>.p365` é um JSON compactado com gzip contendo o formato, o manifesto e os arquivos em base64 (`server/`, `web/`, `migrations/`). Limites: 10 MB compactado e 50 MB descompactado.
 
-A assinatura (`.p365.sig`) é **Ed25519** sobre os bytes do pacote. A API aceita o pacote se uma destas chaves validar a assinatura: a da loja oficial (embutida no app), as cadastradas em **Configuração › Plugins › Chaves** ou as de `PLUGIN_PUBLIC_KEYS`. Sem nenhuma, a instalação é recusada. A conferência acontece só no install: remover uma chave não afeta plugins já instalados.
+A assinatura (`.p365.sig`) é **Ed25519** sobre os bytes do pacote. A API aceita o pacote se uma destas chaves validar a assinatura: as cadastradas em **Configuração › Plugins › Chaves** ou as de `PLUGIN_PUBLIC_KEYS`. Sem nenhuma, a instalação é recusada. A conferência acontece só no install: remover uma chave não afeta plugins já instalados.
 
-## Loja
+## Instalação
 
-A tela **Configuração › Plugins** tem as abas **Instalados**, **Loja** e **Chaves**. A loja é estática: um `catalog.json` com os pacotes ao lado, servido por HTTPS.
+Nesta versão a instalação é só manual: **Instalar de arquivo**, que avisa do risco e pede confirmação, ou a CLI, que não pede. A tela **Configuração › Plugins** tem as abas **Instalados** e **Chaves**.
+
+## Loja (desligada até a v3)
+
+A loja não aparece na tela e o catálogo da API responde `store_disabled` ([#73](https://github.com/plantao365/app/issues/73); segurança em [#88](https://github.com/plantao365/app/issues/88)). O desenho abaixo já está no código, para quando ela for religada: uma loja estática, um `catalog.json` com os pacotes ao lado, servido por HTTPS.
 
 ```mermaid
 sequenceDiagram
@@ -87,8 +89,6 @@ sequenceDiagram
 ```
 
 A API só baixa pacotes da mesma origem do índice, sem seguir redirecionamento e com limite de tamanho.
-
-> A **loja oficial ainda não está publicada**: a instalação padrão informa que a loja não está configurada. Use `PLUGIN_CATALOG_URL` para apontar para uma loja própria ou instale de arquivo.
 
 ## Ciclo de vida
 

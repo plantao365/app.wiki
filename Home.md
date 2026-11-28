@@ -25,7 +25,7 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 - [[Plugins]]: arquitetura, ciclo de vida e pacote assinado.
 - [[Plugins-Guia-do-Autor]]: criar, assinar e instalar um plugin.
 - [[Plugins-Contrato]]: `PluginContext`, front, identidade visual e versionamento.
-- [[Plugins-Operacao]]: loja e chaves, configuração, API de administração, réplicas e solução de problemas.
+- [[Plugins-Operacao]]: instalação e chaves, configuração, API de administração, réplicas e solução de problemas.
 
 ## Regras de turno
 
