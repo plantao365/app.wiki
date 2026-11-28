@@ -1,6 +1,6 @@
 # Plugins: contrato
 
-Contrato do kernel **1.1.0**, nos pacotes `@diovanibmotta/plantao365-plugin-sdk` (servidor) e `@diovanibmotta/plantao365-web-sdk` (front). Visão geral em [[Plugins]].
+Contrato do kernel **1.1.0**, nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
 
 ## Manifesto (`plantao365.plugin.json`)
 

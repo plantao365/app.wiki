@@ -8,7 +8,7 @@ Passo a passo para criar um plugin. Referência completa em [[Plugins-Contrato]]
 - Acesso ao GitHub Packages, onde `plugin-sdk` e `web-sdk` são publicados a cada release. Crie um `.npmrc` com um token com `read:packages` (não versione o token):
 
 ```ini
-@diovanibmotta:registry=https://npm.pkg.github.com
+@plantao365:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
@@ -17,7 +17,7 @@ Passo a passo para criar um plugin. Referência completa em [[Plugins-Contrato]]
 ## 2. Criar o projeto
 
 ```sh
-npm install -D @diovanibmotta/plantao365-plugin-sdk
+npm install -D @plantao365/plugin-sdk
 npx plantao-plugin create meu-plugin
 cd meu-plugin
 npm install
@@ -35,7 +35,7 @@ npm install
 ## 3. Servidor
 
 ```ts
-import { definePlugin } from '@diovanibmotta/plantao365-plugin-sdk';
+import { definePlugin } from '@plantao365/plugin-sdk';
 
 export default definePlugin({
   setup(ctx) {
@@ -55,7 +55,7 @@ export default definePlugin({
 ## 4. Front
 
 ```tsx
-import { definePluginWeb, PluginPage } from '@diovanibmotta/plantao365-web-sdk';
+import { definePluginWeb, PluginPage } from '@plantao365/web-sdk';
 import './styles.css';
 
 function Home() {
