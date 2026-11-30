@@ -1,6 +1,6 @@
 # Plugins: arquitetura
 
-> Disponível a partir da versão **2.0.0**. Contrato do kernel: `KERNEL_API_VERSION` **1.2.0**.
+> Disponível a partir da versão **2.0.0**. Contrato do kernel: `KERNEL_API_VERSION` **2.0.0**.
 
 Um plugin adiciona telas, menus, tabelas, endpoints, assinantes de evento, jobs e ajustes de regra sem alterar o core, e é instalado com a aplicação no ar (hot install).
 
@@ -139,7 +139,7 @@ A [ADR 0001](https://github.com/plantao365/app/blob/main/docs/adr/0001-microkern
 | tabela `domain_event_deliveries` e coluna `schema_migrations.scope` | `plugin_event_deliveries`; escopo como prefixo no nome da migração |
 | notificações do core como assinante `core.notifications` | os handlers do core seguem como antes; o fan-out vale para plugins |
 | `JobScheduler` único e lembretes como plugin interno | jobs do core iniciados em `index.ts`; só os de plugin passam pelo kernel |
-| `permissions` e `slots` no manifesto, checagem de peer deps no install | não existem |
+| `permissions` e `slots` no manifesto, checagem de peer deps no install | `permissions` existem no manifesto ([[Papeis-e-Permissoes]]); `slots` ficam no front (`definePluginWeb`); sem checagem de peer deps no install |
 | administração por gestor com `canManagePlugins` | qualquer gestor, sem flag (e o token de instalação, só para instalar) |
 | plugin com erro repetido vira `failed` | só falha de ativação |
 | slots `member.form.sections` e `dashboard.widgets` | quatro slots: `home`, `schedule.toolbar`, `my-schedule.aside`, `profile.sections` |

@@ -37,7 +37,7 @@ usuário ──► CDN (https://plantao.suaempresa.com)
 
 - Cluster Kubernetes com Ingress controller e cert-manager (ou certificado TLS próprio para o host de origem).
 - PostgreSQL 17 acessível pelo cluster, com banco e usuário criados.
-- Imagem da API: [`ghcr.io/diovanibmotta/plantao365-api`](https://github.com/users/diovanibmotta/packages/container/package/plantao365-api) (publicada a cada release). A imagem única, com API + front, está em [`ghcr.io/diovanibmotta/plantao365`](https://github.com/users/diovanibmotta/packages/container/package/plantao365) ([[Implantacao-Imagem-Unica]]).
+- Imagem da API: [`ghcr.io/plantao365/app-api`](https://github.com/plantao365/app/pkgs/container/app-api) (publicada a cada release). A imagem única, com API + front, está em [`ghcr.io/plantao365/app`](https://github.com/plantao365/app/pkgs/container/app) ([[Implantacao-Imagem-Unica]]).
 - Um CDN (seção 2) e um domínio público apontando para ele.
 
 ### Passo a passo
@@ -76,8 +76,8 @@ usuário ──► CDN (https://plantao.suaempresa.com)
 
 ```bash
 npm ci
-npm run build -w @diovanibmotta/plantao365-shared
-npm run build -w @diovanibmotta/plantao365-web      # saída: apps/web/dist
+npm run build -w @plantao365/shared
+npm run build -w @plantao365/web      # saída: apps/web/dist
 ```
 
 No padrão (mesmo domínio) não há variável de build: o mesmo `dist` serve qualquer ambiente, pois a API é acessada por caminho relativo. Só `VITE_API_BASE_URL` (API em outro domínio) amarra o build a uma API.
@@ -177,7 +177,7 @@ Qualquer CDN que cumpra a tabela de requisitos serve (Cloudflare, Fastly, Google
 - uses: actions/setup-node@v4
   with: { node-version: 22, cache: npm }
 - run: npm ci
-- run: npm run build -w @diovanibmotta/plantao365-shared && npm run build -w @diovanibmotta/plantao365-web
+- run: npm run build -w @plantao365/shared && npm run build -w @plantao365/web
 - uses: aws-actions/configure-aws-credentials@v4
   with:
     role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}   # OIDC, sem chave de acesso fixa
@@ -195,7 +195,7 @@ Se o CDN não puder rotear `/api/*` e `/auth/*` para a API, sirva o front e a AP
 
 | Onde | Configuração |
 | --- | --- |
-| Build do front | `VITE_API_BASE_URL=https://api.suaempresa.com npm run build -w @diovanibmotta/plantao365-web` |
+| Build do front | `VITE_API_BASE_URL=https://api.suaempresa.com npm run build -w @plantao365/web` |
 | API (ConfigMap) | `APP_BASE_URL=https://plantao.suaempresa.com` (domínio do front) |
 | API (ConfigMap) | `CORS_ALLOWED_ORIGINS=https://plantao.suaempresa.com` |
 | API (ConfigMap) | `OIDC_REDIRECT_URI=https://api.suaempresa.com/auth/callback` |

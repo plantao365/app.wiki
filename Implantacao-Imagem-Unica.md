@@ -25,13 +25,13 @@ A cada release o CI publica no GitHub Container Registry:
 
 | Pacote | Conteúdo | Tags | Link |
 | --- | --- | --- | --- |
-| `ghcr.io/diovanibmotta/plantao365` | **imagem única**: API + front (esta página) | `X.Y.Z`, `X.Y`, `latest` | [diovanibmotta/plantao365/pkgs/container/plantao365](https://github.com/users/diovanibmotta/packages/container/package/plantao365) |
-| `ghcr.io/diovanibmotta/plantao365-api` | somente API (front em CDN, ver [[Implantacao-Kubernetes]]) | `X.Y.Z`, `X.Y`, `latest` | [diovanibmotta/plantao365/pkgs/container/plantao365-api](https://github.com/users/diovanibmotta/packages/container/package/plantao365-api) |
+| `ghcr.io/plantao365/app` | **imagem única**: API + front (esta página) | `X.Y.Z`, `X.Y`, `latest` | [plantao365/app/pkgs/container/app](https://github.com/plantao365/app/pkgs/container/app) |
+| `ghcr.io/plantao365/app-api` | somente API (front em CDN, ver [[Implantacao-Kubernetes]]) | `X.Y.Z`, `X.Y`, `latest` | [plantao365/app/pkgs/container/app-api](https://github.com/plantao365/app/pkgs/container/app-api) |
 
 Versões e histórico de tags: página de cada pacote acima e [Releases](https://github.com/plantao365/app/releases). Em produção, fixe uma versão (`X.Y.Z`) em vez de `latest`.
 
 ```bash
-docker pull ghcr.io/diovanibmotta/plantao365:1.14.0
+docker pull ghcr.io/plantao365/app:2.0.0
 ```
 
 ## Imagem
@@ -51,11 +51,11 @@ docker pull ghcr.io/diovanibmotta/plantao365:1.14.0
 
 ```bash
 # 1. migrações (não rodam sozinhas)
-docker run --rm --env-file .env ghcr.io/diovanibmotta/plantao365:latest node dist/migrate.js up
+docker run --rm --env-file .env ghcr.io/plantao365/app:latest node dist/migrate.js up
 
 # 2. aplicação
 docker run -d --name plantao365 --restart unless-stopped \
-  --env-file .env -p 8080:3000 ghcr.io/diovanibmotta/plantao365:latest
+  --env-file .env -p 8080:3000 ghcr.io/plantao365/app:latest
 ```
 
 Aponte o proxy (nginx, Caddy, Traefik, ALB...) para a porta 8080 do host. Verificação: `curl -f http://localhost:8080/health`.

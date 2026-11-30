@@ -24,7 +24,7 @@ Vai para produção?
 
 | | Básica | Enterprise | Desenvolvimento |
 | --- | --- | --- | --- |
-| Imagem | `ghcr.io/diovanibmotta/plantao365` | `ghcr.io/diovanibmotta/plantao365-api` + build do front | build local (API e web) |
+| Imagem | `ghcr.io/plantao365/app` | `ghcr.io/plantao365/app-api` + build do front | build local (API e web) |
 | Front servido por | a própria API (Node) | CDN | nginx do compose |
 | CDN | não | sim | não |
 | Kubernetes (recomendado em produção) | `kubectl apply -k deploy/k8s/single` | `kubectl apply -k deploy/k8s` | não se aplica |
