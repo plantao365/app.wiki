@@ -1,6 +1,6 @@
 # Plugins: contrato
 
-Contrato do kernel **1.2.0**, nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
+Contrato do kernel **2.0.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
 
 ## Manifesto (`plantao365.plugin.json`)
 
@@ -9,6 +9,7 @@ Contrato do kernel **1.2.0**, nos pacotes `@plantao365/plugin-sdk` (servidor) e 
 | `id` | minúsculas, números e hífen, começando por letra (2 a 40 caracteres); reservados: `catalog`, `keys`, `manifest`, `store`, `upload` |
 | `name`, `version`, `description` | nome exibido, semver e descrição (até 500 caracteres) |
 | `kernelApi` | faixa aceita, sempre `^MAJOR.MINOR.PATCH` |
+| `permissions` | permissões que o plugin oferece ao cadastro de papéis: `[{ resource, action, label, description }]`; o kernel publica `<id>.<resource>:<action>`. Declarar não concede acesso: só o Admin as recebe, o resto é configurado nos papéis ([[Papeis-e-Permissoes]]) |
 | `guestReadPaths` | rotas do plugin que o convidado pode ler (GET/HEAD), ex.: `/contacts/:id`; até 20 |
 | `settingsSchema` | objeto plano com campos `string`, `number`, `integer` ou `boolean`; aceita `title`, `description`, `enum`, `default`, `minimum`, `maximum`, `maxLength`, `format: email\|uri` e `required` |
 | `server`, `web`, `styleCheck` | acrescentados pela CLI no build |
@@ -19,7 +20,7 @@ Contrato do kernel **1.2.0**, nos pacotes `@plantao365/plugin-sdk` (servidor) e 
 | --- | --- |
 | `id`, `version`, `schema`, `settings` | identificação, schema `plugin_<id>` e configuração salva |
 | `router` | rotas em `/api/extensions/<id>/...` |
-| `auth.requireAuth()`, `auth.requireRole(role)` | mesmas regras do core |
+| `auth.requireAuth()`, `auth.requirePermission(...)` | permissão declarada no manifesto (`<id>.recurso:ação`); 401 sem sessão, 403 sem ela |
 | `db`, `withSchema(fn)` | SQL com `postgres.js`; `withSchema` abre transação com `search_path` no schema do plugin |
 | `logger` | logger com `pluginId` e `pluginVersion` |
 | `audit(tx, entry)` | grava no `audit_log`; a ação recebe o prefixo `<id>.` |
@@ -35,7 +36,7 @@ Contrato do kernel **1.2.0**, nos pacotes `@plantao365/plugin-sdk` (servidor) e 
 
 A requisição chega depois de sessão, CSRF, bloqueio de convidado e equipe ativa; `c.get('user')` e `c.get('teamId')` estão disponíveis.
 
-> **Autorização é por rota.** `user` pode ser nulo: toda rota precisa de `ctx.auth.requireAuth()` ou `ctx.auth.requireRole(...)`.
+> **Autorização é por rota.** `user` pode ser nulo: toda rota precisa de `ctx.auth.requireAuth()` ou `ctx.auth.requirePermission(...)`.
 
 Erro não tratado responde 500 `plugin_error`. Ação de gestor que altera dados grava `ctx.audit` na mesma transação.
 
@@ -66,13 +67,13 @@ Havendo impacto sem `confirmed`, a chamada lança erro e a API responde 409; o f
 
 | Contribuição | Descrição |
 | --- | --- |
-| `routes` | `{ path, component, role? }`, servidas em `/ext/<id>/<path>`; papel padrão: membro |
-| `nav` | `{ label, path?, icon?, group, role? }`; grupo `schedule` ou `admin`; `icon` são dados `d` de paths SVG 24x24 em traço |
+| `routes` | `{ path, component, permission? }`, servidas em `/ext/<id>/<path>`; permissão padrão: `plugin:use` |
+| `nav` | `{ label, path?, icon?, group, permission? }`; grupo `schedule` ou `admin`; `icon` são dados `d` de paths SVG 24x24 em traço |
 | `slots` | `home` (a partir do kernel `1.2.0`), `schedule.toolbar`, `my-schedule.aside`, `profile.sections` |
 
-O conteúdo de `home` aparece abaixo da marca do app na tela inicial (`/home`), para todos os papéis; use `useRole` para restringir.
+O conteúdo de `home` aparece abaixo da marca do app na tela inicial (`/home`), para todos os papéis; use `<Can>` para restringir.
 
-Serviços: `api` (cliente HTTP com CSRF, equipe ativa, toasts e confirmação de impacto), `pluginApi(id)` para montar o caminho `/api/extensions/<id>/...`, `toast`, `useRole` e `useActiveTeam`.
+Serviços: `api` (cliente HTTP com CSRF, equipe ativa, toasts e confirmação de impacto), `pluginApi(id)` para montar o caminho `/api/extensions/<id>/...`, `toast`, `usePermissions`/`<Can>` e `useActiveTeam`.
 
 `react`, `react-dom`, `react-router` e o `web-sdk` são compartilhados com o app como singletons do Module Federation: o plugin precisa de versões compatíveis com as do app. Uma falha no plugin mostra mensagem no lugar dele, sem derrubar a tela.
 

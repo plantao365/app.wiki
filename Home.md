@@ -18,6 +18,7 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 
 - [[Guia-do-Gestor]]: equipes, membros, feriados, férias, geração e publicação da escala, saldo e auditoria.
 - [[Guia-do-Membro]]: minha escala, calendário, trocas, saldo e preferências.
+- [[Papeis-e-Permissoes]]: papéis, permissões, como atribuir e o que o Convidado vê.
 - [[Geracao-da-Escala]]: como o rodízio aplica férias, exceções e horários e escolhe o responsável de cada dia.
 
 ## Plugins (a partir da 2.0.0)
@@ -25,6 +26,7 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 - [[Plugins]]: arquitetura, ciclo de vida e pacote assinado.
 - [[Plugins-Guia-do-Autor]]: criar, assinar e instalar um plugin.
 - [[Plugins-Contrato]]: `PluginContext`, front, identidade visual e versionamento.
+- [[Plugins-Migracao-do-SDK]]: do contrato 1.x (papéis) para o 2.0 (permissões).
 - [[Plugins-Operacao]]: instalação e chaves, configuração, API de administração, réplicas e solução de problemas.
 
 ## Regras de turno

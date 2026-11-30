@@ -16,6 +16,7 @@
 - [[Relatorio-PDF-e-CSV]]
 - [[Guia-do-Membro]]
 - [[Geracao-da-Escala]]
+- [[Papeis-e-Permissoes]]
 
 **Plugins (2.0.0)**
 
@@ -23,3 +24,4 @@
 - [[Plugins-Guia-do-Autor]]
 - [[Plugins-Contrato]]
 - [[Plugins-Operacao]]
+- [[Plugins-Migracao-do-SDK]]

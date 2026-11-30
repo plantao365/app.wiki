@@ -47,7 +47,7 @@ export default definePlugin({
 });
 ```
 
-- Toda rota declara `requireAuth` ou `requireRole`.
+- Toda rota declara `requireAuth` ou `requirePermission('<id>.recurso:ação')`; as permissões ficam no manifesto (`permissions`). Vindo do SDK 1.x? Veja [[Plugins-Migracao-do-SDK]].
 - `hono` e `postgres` ficam fora do bundle e o pacote é instalado sem `node_modules`: importe deles apenas tipos (`import type`) e use o que vem no `ctx`.
 - Nunca edite uma migração já publicada.
 - Mutação que afeta a escala chama `ctx.scheduleImpact.run`.
@@ -104,7 +104,7 @@ A loja está desligada até a v3 ([#73](https://github.com/plantao365/app/issues
 ## Checklist de publicação
 
 - [ ] `kernelApi` compatível com a instância.
-- [ ] Rotas com autorização e auditoria nas mutações.
+- [ ] Rotas com permissão declarada (e no manifesto) e auditoria nas mutações.
 - [ ] Migrações com `up` e `down`.
 - [ ] Handlers de evento tolerantes a nova tentativa.
 - [ ] Telas conferidas nos temas claro e escuro, em desktop e mobile.

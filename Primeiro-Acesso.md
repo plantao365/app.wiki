@@ -42,14 +42,17 @@ Cadastrar um usuário em **Membros > Novo membro** é o convite: ele entra via S
 
 ![Membros](images/members.png)
 
-## Convidado (guest)
+## Convidado
 
-Quem entra via SSO **sem convite** vira `guest`: só lê o calendário da escala publicada e os feriados; qualquer outra rota ou alteração responde 403. Um gestor pode convidá-lo depois (promove o mesmo usuário).
+Quem entra via SSO **sem convite** e sem vínculo com equipe não tem papel e entra como **Convidado**: só lê o calendário da escala publicada, os feriados e os horários; qualquer outra rota ou alteração responde 403. Um gestor pode vinculá-lo a uma equipe depois.
 
-## Papéis
+## Papéis e permissões
+
+O acesso é por permissão, agrupada em papéis: Admin (o usuário master), Convidado, Gestor e Membro de fábrica, mais os que o Admin cadastrar em **Configuração > Papéis**. O papel é por equipe. Detalhes, matriz e passo a passo em [[Papeis-e-Permissoes]].
 
 | Papel | Acessa |
 | --- | --- |
-| `manager` (gestor) | tudo: Escala, Equipes, Membros, Feriados, Férias, Auditoria, além das telas de membro |
-| `member` (membro) | Plantão, Calendário, Trocas, Saldo, Perfil |
-| `guest` (convidado) | somente Calendário (escala publicada) e feriados |
+| Admin | tudo, inclusive papéis e plugins |
+| Gestor | Escala, Equipes, Membros, Feriados, Férias, Auditoria e Plugins, além das telas de membro |
+| Membro | Plantão, Calendário, Trocas, Saldo, Perfil |
+| Convidado | somente Calendário (escala publicada) e feriados |
