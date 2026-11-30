@@ -9,8 +9,8 @@ Para quem administra a instância. Visão geral em [[Plugins]].
 Nesta versão a instalação é **só manual**; a loja está desligada até a v3.
 
 1. Em **Configuração › Plugins › Chaves**, cadastre a chave pública do publicador (ou use `PLUGIN_PUBLIC_KEYS`).
-2. Em **Instalados › Instalar de arquivo**, envie o `.p365` e o `.sig` (até 10 MB), leia o aviso de risco e confirme. Pela linha de comando, `plantao-plugin install` (veja [[Plugins-Guia-do-Autor]]) instala sem pedir confirmação.
-3. Na tela do plugin, ajuste a configuração e marque **Habilitado**. Quem já está com o app aberto precisa recarregar a página.
+2. Em **Instalados › Instalar de arquivo**, envie o `.p365` e o `.sig` (até 10 MB), leia o aviso de risco e confirme. Marque **Habilitar após instalar** para ativar na mesma operação. Pela linha de comando, `plantao-plugin install` (veja [[Plugins-Guia-do-Autor]]) instala sem pedir confirmação.
+3. Na tela do plugin, ajuste a configuração e, se ainda não estiver, marque **Habilitado**. Menu e telas atualizam na aba que fez a ação; outras abas e usuários precisam recarregar a página.
 
 Atualizar é instalar o pacote da versão nova: um plugin habilitado a recebe na hora.
 

@@ -1,6 +1,6 @@
 # Plugins: contrato
 
-Contrato do kernel **1.1.0**, nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
+Contrato do kernel **1.2.0**, nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
 
 ## Manifesto (`plantao365.plugin.json`)
 
@@ -68,7 +68,9 @@ Havendo impacto sem `confirmed`, a chamada lança erro e a API responde 409; o f
 | --- | --- |
 | `routes` | `{ path, component, role? }`, servidas em `/ext/<id>/<path>`; papel padrão: membro |
 | `nav` | `{ label, path?, icon?, group, role? }`; grupo `schedule` ou `admin`; `icon` são dados `d` de paths SVG 24x24 em traço |
-| `slots` | `schedule.toolbar`, `my-schedule.aside`, `profile.sections` |
+| `slots` | `home` (a partir do kernel `1.2.0`), `schedule.toolbar`, `my-schedule.aside`, `profile.sections` |
+
+O conteúdo de `home` aparece abaixo da marca do app na tela inicial (`/home`), para todos os papéis; use `useRole` para restringir.
 
 Serviços: `api` (cliente HTTP com CSRF, equipe ativa, toasts e confirmação de impacto), `pluginApi(id)` para montar o caminho `/api/extensions/<id>/...`, `toast`, `useRole` e `useActiveTeam`.
 
@@ -95,7 +97,7 @@ Pacote com front sem `styleCheck: "passed"` é recusado. Checklist completo no [
 
 ## Versionamento (`KERNEL_API_VERSION`)
 
-O kernel instala o plugin se o **major** for igual e o kernel for **igual ou mais novo** que o pedido. Kernel `1.1.0` aceita `^1.0.0` e `^1.1.0`; recusa `^1.2.0` e `^2.0.0`. A checagem acontece no install; após atualizar o app com mudança de major do kernel, instale versões novas dos plugins.
+O kernel instala o plugin se o **major** for igual e o kernel for **igual ou mais novo** que o pedido. Kernel `1.2.0` aceita `^1.0.0`, `^1.1.0` e `^1.2.0`; recusa `^1.3.0` e `^2.0.0`. A checagem acontece no install; após atualizar o app com mudança de major do kernel, instale versões novas dos plugins.
 
 | Mudança | Exemplos |
 | --- | --- |

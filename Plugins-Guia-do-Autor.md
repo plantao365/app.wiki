@@ -91,7 +91,7 @@ O `keygen` imprime a chave **pública**: um gestor a cadastra em **Configuraçã
 npx plantao-plugin install meu-plugin-0.1.0.p365 --url https://plantao.exemplo --token "$PLANTAO365_PLUGIN_TOKEN"
 ```
 
-O `install` lê o `.sig` ao lado do pacote e usa o `PLUGIN_INSTALL_TOKEN` do servidor. Sem token, um gestor envia o `.p365` e o `.sig` em **Instalar de arquivo**, que avisa do risco e pede confirmação. Depois, abra o plugin em **Configuração › Plugins**, configure e marque **Habilitado**. Quem já está com o app aberto precisa recarregar a página para ver telas e menus.
+O `install` lê o `.sig` ao lado do pacote e usa o `PLUGIN_INSTALL_TOKEN` do servidor. Sem token, um gestor envia o `.p365` e o `.sig` em **Instalar de arquivo**, que avisa do risco, pede confirmação e permite **Habilitar após instalar**. Depois, abra o plugin em **Configuração › Plugins**, configure e, se ainda não estiver, marque **Habilitado**. Menu e telas atualizam na aba que fez a ação; outras abas e usuários (e quem instalou pela CLI) precisam recarregar a página.
 
 ## 7. Atualizar
 
