@@ -24,4 +24,5 @@
 - [[Plugins-Guia-do-Autor]]
 - [[Plugins-Contrato]]
 - [[Plugins-Operacao]]
+- [[Plugins-Atualizacao-FAQ]]
 - [[Plugins-Migracao-do-SDK]]
