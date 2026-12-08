@@ -1,6 +1,6 @@
 # Plugins: guia do autor
 
-Passo a passo para criar um plugin. Referência completa em [[Plugins-Contrato]]; exemplo real em [plugin-emergency-contacts](https://github.com/plantao365/plugin-emergency-contacts) (tabela própria, listagem e formulário, item de menu, slot no perfil, assinante de evento e job).
+Passo a passo para criar um plugin. Referência completa em [[Plugins-Contrato]]; exemplo real em [emergency-contacts-plugin](https://github.com/plantao365/emergency-contacts-plugin) (tabela própria, listagem e formulário, item de menu, slot no perfil, assinante de evento e job).
 
 ## 1. Pré-requisitos
 
@@ -12,7 +12,7 @@ Passo a passo para criar um plugin. Referência completa em [[Plugins-Contrato]]
 //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
-- Uma instância do Plantão365 com plugins habilitados: veja [[Plugins-Operacao]].
+- Uma instância do Plantão365 2.0.0 ou superior; para instalar pela CLI ela precisa de `PLUGIN_INSTALL_TOKEN` (veja [[Plugins-Operacao]]).
 
 ## 2. Criar o projeto
 
@@ -51,6 +51,7 @@ export default definePlugin({
 - `hono` e `postgres` ficam fora do bundle e o pacote é instalado sem `node_modules`: importe deles apenas tipos (`import type`) e use o que vem no `ctx`.
 - Nunca edite uma migração já publicada.
 - Mutação que afeta a escala chama `ctx.scheduleImpact.run`.
+- Para ler dados do core (plantões publicados, membros), declare `requires` no manifesto (`schedule:read`, `members:read`, `members:email`): o administrador autoriza cada acesso na instalação e, sem ele, `ctx.core.schedule` e `ctx.core.members` não existem. Para limitar a versão do app, use `plantao365` (ex.: `">=2.0.0 <3.0.0"`). Detalhes em [[Plugins-Contrato]].
 
 ## 4. Front
 
@@ -74,36 +75,35 @@ export default definePluginWeb({
 
 Não altere o `root` absoluto nem a lista `shared` do `web/vite.config.ts`: sem eles o plugin carrega uma cópia própria do React e os hooks quebram. Siga as regras de identidade visual de [[Plugins-Contrato]].
 
-## 5. Build, pacote e assinatura
+## 5. Build e pacote
 
 ```sh
 npx plantao-plugin build                                   # servidor, front e lint de estilo
 npx plantao-plugin pack                                    # meu-plugin-0.1.0.p365
-npx plantao-plugin keygen --out ~/.plantao365              # só na primeira vez
-npx plantao-plugin sign meu-plugin-0.1.0.p365 --key ~/.plantao365/plugin-signing.pem
 ```
 
-O `keygen` imprime a chave **pública**: um gestor a cadastra em **Configuração › Plugins › Chaves** (ou ela vai em `PLUGIN_PUBLIC_KEYS`). A privada (`plugin-signing.pem`) fica fora do repositório: quem a possui consegue executar código nas instâncias que confiam nela.
+O app 2.0.0 **não verifica assinatura** de pacote e não tem chaves confiáveis. `keygen`, `sign` e `catalog` da CLI servem só à loja, desligada até a v3.
 
 ## 6. Instalar e habilitar
 
 ```sh
-npx plantao-plugin install meu-plugin-0.1.0.p365 --url https://plantao.exemplo --token "$PLANTAO365_PLUGIN_TOKEN"
+npx plantao-plugin install meu-plugin-0.1.0.p365 --url https://plantao.exemplo --token "$PLANTAO365_PLUGIN_TOKEN" --accept-risk
 ```
 
-O `install` lê o `.sig` ao lado do pacote e usa o `PLUGIN_INSTALL_TOKEN` do servidor. Sem token, um gestor envia o `.p365` e o `.sig` em **Instalar de arquivo**, que avisa do risco, pede confirmação e permite **Habilitar após instalar**. Depois, abra o plugin em **Configuração › Plugins**, configure e, se ainda não estiver, marque **Habilitado**. Menu e telas atualizam na aba que fez a ação; outras abas e usuários (e quem instalou pela CLI) precisam recarregar a página.
+O `install` envia só o `.p365`, usa o `PLUGIN_INSTALL_TOKEN` do servidor e exige `--accept-risk`; `--grant-all` autoriza os acessos ao core pedidos em `requires` (sem ele, nenhum é autorizado). Sem token, um gestor envia o `.p365` em **Instalar de arquivo**, que mostra a revisão (compatibilidade, acessos ao core e permissões), pede o aceite do risco e permite **Habilitar após instalar**. Depois, abra o plugin em **Configuração › Plugins**, configure e, se ainda não estiver, marque **Habilitado**. Menu e telas atualizam na aba que fez a ação; outras abas e usuários (e quem instalou pela CLI) precisam recarregar a página.
 
 ## 7. Atualizar
 
-Suba a `version` no manifesto, repita build, pack, sign e install. Com o plugin habilitado, a nova versão entra na hora, sem reiniciar a API. Se ela falhar ao ativar, o plugin fica `failed`: instale um pacote corrigido e habilite de novo.
+Suba a `version` no manifesto, repita build, pack e install. Com o plugin habilitado, a nova versão entra na hora, sem reiniciar a API. Se ela falhar ao ativar, o plugin fica `failed`: instale um pacote corrigido e habilite de novo.
 
 ## 8. Distribuir
 
-A loja está desligada até a v3 ([#73](https://github.com/plantao365/app/issues/73)). Entregue o `.p365`, o `.sig` e a chave pública a quem administra a instância, que instala manualmente (veja [[Plugins-Operacao]]).
+A loja está desligada até a v3 ([#73](https://github.com/plantao365/app/issues/73)). Entregue o `.p365` a quem administra a instância, que instala manualmente (veja [[Plugins-Operacao]]).
 
 ## Checklist de publicação
 
-- [ ] `kernelApi` compatível com a instância.
+- [ ] `kernelApi` (e, se usar, `plantao365`) compatível com a instância.
+- [ ] Acessos ao core só os necessários em `requires`, cada um com `reason`.
 - [ ] Rotas com permissão declarada (e no manifesto) e auditoria nas mutações.
 - [ ] Migrações com `up` e `down`.
 - [ ] Handlers de evento tolerantes a nova tentativa.

@@ -23,11 +23,12 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 
 ## Plugins (a partir da 2.0.0)
 
-- [[Plugins]]: arquitetura, ciclo de vida e pacote assinado.
-- [[Plugins-Guia-do-Autor]]: criar, assinar e instalar um plugin.
-- [[Plugins-Contrato]]: `PluginContext`, front, identidade visual e versionamento.
+- [[Plugins]]: arquitetura, ciclo de vida e pacote.
+- [[Plugins-Guia-do-Autor]]: criar, empacotar e instalar um plugin.
+- [[Plugins-Contrato]]: `PluginContext`, eventos, front, identidade visual e versionamento (kernel 2.5.0).
 - [[Plugins-Migracao-do-SDK]]: do contrato 1.x (papéis) para o 2.0 (permissões).
-- [[Plugins-Operacao]]: instalação e chaves, configuração, API de administração, réplicas e solução de problemas.
+- [[Plugins-Operacao]]: instalação, configuração, API de administração, réplicas e solução de problemas.
+- [[Plugins-Atualizacao-FAQ]]: o que acontece com os plugins ao atualizar a imagem do app.
 
 ## Regras de turno
 

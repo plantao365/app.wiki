@@ -42,7 +42,7 @@ Guia para subir o Plantão365 localmente com PostgreSQL, API e web.
    docker compose build
    ```
 
-5. Rode as migrações. Elas **não** rodam sozinhas:
+5. Migrações: a API aplica as pendentes ao subir (`AUTO_MIGRATE`, padrão `true`). Para rodá-las antes, ou com `AUTO_MIGRATE=false`:
 
    ```bash
    docker compose run --rm api node dist/migrate.js up
@@ -82,9 +82,10 @@ Em `NODE_ENV=production` o cookie de sessão é `Secure`. Publique o web atrás 
 ```bash
 git pull
 docker compose build
-docker compose run --rm api node dist/migrate.js up
 docker compose up -d
 ```
+
+A API aplica as migrações pendentes ao subir; para rodá-las à parte, use `docker compose run --rm api node dist/migrate.js up` antes do `up -d`.
 
 Para ver o estado das migrações: `docker compose run --rm api node dist/migrate.js status`.
 

@@ -46,11 +46,11 @@ Sim, por incompatibilidade de kernel. O plugin declara no manifesto o `kernelApi
 - Para voltar, instale uma versão do plugin compatível com o kernel novo (atualizar é instalar o pacote da versão nova, ou o botão **Atualizar** na listagem). Depois, habilite.
 - Um plugin com falha não derruba o app nem o boot.
 
-Antes de atualizar, confira o `kernelApi` de cada plugin no manifesto (`plantao365.plugin.json`) contra a versão de kernel da release de destino. Veja [[Plugins-Contrato]].
+Antes de atualizar, confira o `kernelApi` de cada plugin no manifesto (`plantao365.plugin.json`) contra a versão de kernel da release de destino (hoje `2.5.0` na main) e, se o manifesto declarar `plantao365`, a faixa de versões do app. Veja [[Plugins-Contrato]].
 
 ### O plugin com falha afeta o resto do sistema?
 
-Não. Hooks rodam isolados e com timeout; um plugin com erro repetido vai para `failed` sem afetar o core.
+Não. Hooks rodam isolados e com timeout; erro em hook, job, rota ou evento é registrado no log e não muda o status do plugin. Só a falha ao ativar (migração, import ou `setup`) deixa o plugin `failed`, sem afetar o core.
 
 ### Preciso apontar `PLUGINS_DIR` para um volume?
 
@@ -62,7 +62,7 @@ Cada réplica extrai o seu cache a partir do banco e as mudanças chegam por `LI
 
 ### As migrações dos plugins rodam sozinhas?
 
-As migrações de cada plugin rodam quando o plugin é carregado (install, enable ou boot), no schema dele, uma vez entre réplicas. As migrações do app seguem o passo `migrate.js up` do seu tipo de implantação.
+As migrações de cada plugin rodam quando o plugin é carregado (install, enable ou boot), no schema dele, uma vez entre réplicas. As migrações do app são aplicadas pela própria API ao subir (`AUTO_MIGRATE`, padrão `true`, com lock entre réplicas); o passo `migrate.js up` do seu tipo de implantação continua valendo para rodá-las à parte.
 
 ## Procedimento recomendado
 
@@ -81,9 +81,10 @@ As migrações de cada plugin rodam quando o plugin é carregado (install, enabl
    ```bash
    git pull
    docker compose build
-   docker compose run --rm api node dist/migrate.js up
    docker compose up -d
    ```
+
+   A API aplica as migrações pendentes ao subir. Para rodá-las antes, ou com `AUTO_MIGRATE=false`, use `docker compose run --rm api node dist/migrate.js up`.
 
 4. **Verifique:** `/health` da API responde, e na tela de plugins cada plugin está `enabled`. Se algum estiver `failed`, leia a mensagem e instale a versão compatível.
 

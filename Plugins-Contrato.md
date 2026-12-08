@@ -1,14 +1,17 @@
 # Plugins: contrato
 
-Contrato do kernel **2.0.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
+Contrato do kernel **2.5.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
 
 ## Manifesto (`plantao365.plugin.json`)
 
 | Campo | Descrição |
 | --- | --- |
-| `id` | minúsculas, números e hífen, começando por letra (2 a 40 caracteres); reservados: `catalog`, `keys`, `manifest`, `store`, `upload` |
+| `id` | minúsculas, números e hífen, começando por letra (2 a 40 caracteres); reservados: `catalog`, `core`, `core-access`, `inspect`, `keys`, `manifest`, `store`, `upload` |
 | `name`, `version`, `description` | nome exibido, semver e descrição (até 500 caracteres) |
 | `kernelApi` | faixa aceita, sempre `^MAJOR.MINOR.PATCH` |
+| `plantao365` | opcional: faixa de versões do app com a qual o plugin funciona (ex.: `>=1.33.0 <2.0.0`; comparadores `>=`, `>`, `<=`, `<`, `=` e `^`, separados por espaço). Fora dela o install responde 422 `incompatible_app`. É independente de `kernelApi`: os dois precisam passar |
+| `requires` | opcional: `[{ scope, reason }]` com os acessos ao core que o plugin quer (`schedule:read`, `members:read`, `members:email`). `reason` é obrigatório e aparece na revisão; o administrador autoriza cada um na instalação |
+| `navGroups` | opcional (kernel 2.1.0): seções de menu do plugin, `[{ id, label }]` (até 5; `id` em kebab-case de 2 a 30 caracteres, `label` até 40) |
 | `permissions` | permissões que o plugin oferece ao cadastro de papéis: `[{ resource, action, label, description }]`; o kernel publica `<id>.<resource>:<action>`. Declarar não concede acesso: só o Admin as recebe, o resto é configurado nos papéis ([[Papeis-e-Permissoes]]) |
 | `guestReadPaths` | rotas do plugin que o convidado pode ler (GET/HEAD), ex.: `/contacts/:id`; até 20 |
 | `settingsSchema` | objeto plano com campos `string`, `number`, `integer` ou `boolean`; aceita `title`, `description`, `enum`, `default`, `minimum`, `maximum`, `maxLength`, `format: email\|uri` e `required` |
@@ -30,6 +33,8 @@ Contrato do kernel **2.0.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pa
 | `jobs.register({ name, intervalMs, run })` | job periódico (mínimo 1 s), sem sobreposição |
 | `hooks.rotation.prepare(hook)` | ajustes na geração da escala |
 | `hooks.swaps.beforeAction(hook)` | veto de ações de troca |
+| `hooks.schedules.beforeDelete(hook)` | veto da exclusão de uma escala (kernel 2.3.0) |
+| `core` | recursos do core autorizados em `requires`: `core.schedule.listShifts({ teamId, from, to, userId? })` (`schedule:read`; plantões publicados, até 366 dias), `core.members.list(teamId)` e `core.members.listOnRotation(teamId, date)` (`members:read`; sem e-mail, que só vem com `members:email`). Sem autorização o recurso é `undefined`; `core.granted` lista o que foi concedido |
 | `scheduleImpact.run(tx, trigger, opts?)` | regra core de impacto em escala publicada |
 
 ### Rotas
@@ -44,7 +49,7 @@ Erro não tratado responde 500 `plugin_error`. Ação de gestor que altera dados
 
 Eventos do core disponíveis:
 
-`schedule.generated`, `schedule.published`, `schedule.impact`, `shift.changed`, `shifts.recalculated`, `swap.requested`, `swap.accepted`, `swap.declined`, `swap.cancelled`, `swap.approved`, `swap.rejected`, `unavailability.conflict`, `balance.adjusted`, `team.member_added`, `team.member_updated`, `team.member_removed`, `user.invited`, `user.activated`, `user.deactivated`.
+`schedule.generated`, `schedule.published`, `schedule.changed`, `schedule.deleted`, `schedule.impact`, `shift.changed`, `shifts.recalculated`, `swap.requested`, `swap.accepted`, `swap.declined`, `swap.cancelled`, `swap.approved`, `swap.rejected`, `unavailability.conflict`, `unavailability.changed`, `work_hours.changed`, `shift_exception.changed`, `balance.adjusted`, `team.member_invited`, `team.member_added`, `team.member_updated`, `team.member_removed`, `user.invited`, `user.activated`, `user.deactivated`.
 
 - Cada plugin assinante ganha a própria entrega: a falha de um não reprocessa os outros.
 - O handler roda na transação que marca a entrega como processada. Efeitos fora do banco precisam ser idempotentes.
@@ -55,6 +60,7 @@ Eventos do core disponíveis:
 
 - **`rotation.prepare`**: assíncrono, recebe `{ teamId, from, to, memberIds }`, carrega os dados e devolve `{ eligible?, penalty? }`, funções puras e síncronas. `eligible` retornando `false` é regra rígida; `penalty` é branda (2 equivale a uma preferência violada).
 - **`swaps.beforeAction`**: recebe a ação (accept, decline, cancel, approve, reject), a troca e o autor. Devolver uma mensagem em pt-BR bloqueia com 422 `swap_blocked`; o primeiro veto vence.
+- **`schedules.beforeDelete`**: chamado antes de excluir uma escala (rascunho ou publicada); devolver uma mensagem bloqueia com 422 `schedule_delete_blocked`.
 - Cada hook roda em savepoint com limite de 5 s. Se falhar, é ignorado e registrado no log: a geração e a troca continuam. Não dependa de um hook para uma regra que nunca pode ser violada.
 
 ### Impacto em escala publicada
@@ -68,10 +74,12 @@ Havendo impacto sem `confirmed`, a chamada lança erro e a API responde 409; o f
 | Contribuição | Descrição |
 | --- | --- |
 | `routes` | `{ path, component, permission? }`, servidas em `/ext/<id>/<path>`; permissão padrão: `plugin:use` |
-| `nav` | `{ label, path?, icon?, group, permission? }`; grupo `schedule` ou `admin`; `icon` são dados `d` de paths SVG 24x24 em traço |
+| `nav` | `{ label, path?, icon?, group, permission? }`; grupo `schedule`, `admin`, `settings` ou o `id` de uma seção declarada em `navGroups`; `icon` são dados `d` de paths SVG 24x24 em traço |
 | `slots` | `home` (a partir do kernel `1.2.0`), `schedule.toolbar`, `my-schedule.aside`, `profile.sections` |
 
 O conteúdo de `home` aparece abaixo da marca do app na tela inicial (`/home`), para todos os papéis; use `<Can>` para restringir.
+
+Seção declarada em `navGroups` entra no menu depois de Gestão e antes de Configuração; dois plugins com o mesmo `id` compartilham a seção (vale o rótulo da primeira declaração), seção sem item visível some e item cujo `group` ninguém declarou cai em Gestão. Quem usa `navGroups` deve pedir `kernelApi` `^2.1.0`.
 
 Serviços: `api` (cliente HTTP com CSRF, equipe ativa, toasts e confirmação de impacto), `pluginApi(id)` para montar o caminho `/api/extensions/<id>/...`, `toast`, `usePermissions`/`<Can>` e `useActiveTeam`.
 
@@ -98,7 +106,7 @@ Pacote com front sem `styleCheck: "passed"` é recusado. Checklist completo no [
 
 ## Versionamento (`KERNEL_API_VERSION`)
 
-O kernel instala o plugin se o **major** for igual e o kernel for **igual ou mais novo** que o pedido. Kernel `1.2.0` aceita `^1.0.0`, `^1.1.0` e `^1.2.0`; recusa `^1.3.0` e `^2.0.0`. A checagem acontece no install; após atualizar o app com mudança de major do kernel, instale versões novas dos plugins.
+O kernel instala o plugin se o **major** for igual e o kernel for **igual ou mais novo** que o pedido. Kernel `1.2.0` aceita `^1.0.0`, `^1.1.0` e `^1.2.0`; recusa `^1.3.0` e `^2.0.0`. O kernel atual é o `2.5.0`. A checagem acontece no install; após atualizar o app com mudança de major do kernel, instale versões novas dos plugins.
 
 | Mudança | Exemplos |
 | --- | --- |
@@ -106,4 +114,13 @@ O kernel instala o plugin se o **major** for igual e o kernel for **igual ou mai
 | minor | só adição compatível: campo em `ctx`, slot, evento, campo opcional no manifesto, campo novo no payload de evento |
 | major | remover ou mudar assinatura em `ctx`, mudar payload de evento do core, campo obrigatório novo no manifesto, formato do pacote |
 
+Histórico do contrato 2.x (plugin `^2.0.0` continua funcionando em todos; quem usa a novidade deve pedir a minor correspondente em `kernelApi`):
+
+- **2.0.0**: permissões no lugar de papéis ([[Plugins-Migracao-do-SDK]]).
+- **2.1.0**: `navGroups` no manifesto.
+- **2.2.0**: eventos `unavailability.changed`, `work_hours.changed` e `shift_exception.changed`.
+- **2.3.0**: evento `schedule.deleted` e hook `schedules.beforeDelete`; **2.4.0**: `schedule.deleted` traz `teamId`.
+- **2.5.0**: evento `schedule.changed` (`cause`: `shift_edit`, `swap` ou `holiday_recalc`; só para escala publicada) e `teamId` em `schedule.published`.
+
+Adicionar um escopo de `ctx.core` também é mudança de minor.
 Ao mudar o contrato, atualize juntos: `KERNEL_API_VERSION` (`apps/api/src/plugins/types.ts`), o comentário de versão do `plugin-sdk`, o `kernelApi` do template da CLI e o do plugin de referência.

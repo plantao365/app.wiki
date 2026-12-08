@@ -27,9 +27,13 @@ Menu **Configuração > Papéis** (só quem tem `role:view`; por padrão o Admin
 
 **Configuração > Permissões** mostra o catálogo (recurso, ação, descrição, origem) e quais papéis concedem cada permissão, com busca e filtros.
 
+![Matriz de permissões por papel](images/permissions-matrix.png)
+
+![Acesso de plugins ao core](images/permissions-core-access.png)
+
 ## Atribuir um papel
 
-Menu **Gestão > Equipes**, **Membros** da equipe: ao vincular uma pessoa, escolha o papel; para mudar depois, troque o papel na própria linha (a alteração é salva na hora e vale só naquela equipe). Quem tem esse papel passa a ver só o que ele permite: o menu esconde o que não é permitido e a API recusa a chamada com 403.
+Menu **Gestão > Equipes**, **Membros** da equipe: ao vincular uma pessoa, escolha o papel (o vínculo é um convite que ela aceita); para mudar depois, use **Editar** na linha do membro e **Salvar** (vale só naquela equipe). Quem tem esse papel passa a ver só o que ele permite: o menu esconde o que não é permitido e a API recusa a chamada com 403.
 
 ## Convidado
 

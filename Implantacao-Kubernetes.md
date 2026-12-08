@@ -15,10 +15,10 @@ A implantação tem duas partes:
 ```
 usuário ──► CDN (https://plantao.suaempresa.com)
               ├─ /*          ──► arquivos estáticos (bucket/storage)
-              └─ /api/*, /auth/* ──► Ingress ──► Service ──► API (pods) ──► PostgreSQL
+              └─ /api/*, /auth/*, /plugins-assets/* ──► Ingress ──► Service ──► API (pods) ──► PostgreSQL
 ```
 
-> **Padrão: mesmo domínio.** O front chama a API por URLs relativas (`/api`, `/auth`) e a sessão usa cookie `Secure`. Por isso o CDN serve a SPA **e** encaminha `/api/*` e `/auth/*` para a API no mesmo domínio público. `APP_BASE_URL` e `OIDC_REDIRECT_URI` usam esse domínio. Se não for possível rotear no CDN, há a opção de [API em outro domínio](#alternativa-api-em-outro-domínio) (subdomínio do mesmo site).
+> **Padrão: mesmo domínio.** O front chama a API por URLs relativas (`/api`, `/auth`) e a sessão usa cookie `Secure`. Por isso o CDN serve a SPA **e** encaminha `/api/*`, `/auth/*` e `/plugins-assets/*` (front dos plugins, servido pela API) para a API no mesmo domínio público. `APP_BASE_URL` e `OIDC_REDIRECT_URI` usam esse domínio. Se não for possível rotear no CDN, há a opção de [API em outro domínio](#alternativa-api-em-outro-domínio) (subdomínio do mesmo site).
 
 ## 1. API no Kubernetes
 
@@ -28,10 +28,10 @@ usuário ──► CDN (https://plantao.suaempresa.com)
 | --- | --- | --- |
 | Namespace `plantao365` | `namespace.yaml` | |
 | ConfigMap `plantao365-config` | `configmap.yaml` | variáveis não sensíveis (`APP_BASE_URL`, `OIDC_*`, `MANAGER_EMAILS`, SMTP) |
-| Secret `plantao365-secret` | `secret.example.yaml` (modelo) | `DATABASE_URL`, `OIDC_CLIENT_SECRET`, master key, SMTP; criado fora do Git |
+| Secret `plantao365-secret` | `secret.example.yaml` (modelo) | `DATABASE_URL`, `OIDC_CLIENT_SECRET`, master key, SMTP e `PLUGIN_INSTALL_TOKEN` (opcional); criado fora do Git |
 | Deployment, Service e PDB da API | `api.yaml` | 2 réplicas, porta 3000, probes em `/health` |
-| Ingress | `ingress.yaml` | expõe `/api`, `/auth` e `/health` no **host de origem** (ex.: `origin-plantao.suaempresa.com`) |
-| Job `plantao365-migrate` | `migrate-job.yaml` | aplica as migrações |
+| Ingress | `ingress.yaml` | expõe `/api`, `/auth`, `/plugins-assets` e `/health` no **host de origem** (ex.: `origin-plantao.suaempresa.com`) |
+| Job `plantao365-migrate` | `migrate-job.yaml` | aplica as migrações (a API também as aplica ao subir, salvo `AUTO_MIGRATE=false`) |
 
 ### Pré-requisitos
 
@@ -86,7 +86,7 @@ No padrão (mesmo domínio) não há variável de build: o mesmo `dist` serve qu
 
 | Requisito | Detalhe |
 | --- | --- |
-| Roteamento por caminho | `/api/*` e `/auth/*` vão para a origem da API (host do Ingress); o restante vai para o armazenamento estático |
+| Roteamento por caminho | `/api/*`, `/auth/*` e `/plugins-assets/*` vão para a origem da API (host do Ingress); o restante vai para o armazenamento estático |
 | Sem cache em `/api/*` e `/auth/*` | cache desabilitado; encaminhar **todos** os métodos (GET, POST, PATCH, DELETE), **cookies** e o header `X-Requested-With` (CSRF) |
 | Fallback da SPA | caminho inexistente (404/403) responde `/index.html` com status 200 (rotas como `/my-schedule`, `/schedule` são do React Router) |
 | Cache | `/assets/*`: `public, max-age=31536000, immutable` (nomes com hash). `index.html` e `site.webmanifest`: `no-cache` |
@@ -104,7 +104,7 @@ No padrão (mesmo domínio) não há variável de build: o mesmo `dist` serve qu
      --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
    ```
 
-2. Distribuição CloudFront com **duas origens** e **três comportamentos**:
+2. Distribuição CloudFront com **duas origens** e **quatro comportamentos**:
 
    | Origem | Tipo |
    | --- | --- |
@@ -115,6 +115,7 @@ No padrão (mesmo domínio) não há variável de build: o mesmo `dist` serve qu
    | --- | --- | --- | --- | --- |
    | `/api/*` | `api` | `CachingDisabled` | `AllViewer` (repassa cookies e headers) | todos |
    | `/auth/*` | `api` | `CachingDisabled` | `AllViewer` | todos |
+| `/plugins-assets/*` | `api` | `CachingDisabled` | `AllViewer` | GET, HEAD |
    | `Default (*)` | `s3-web` | `CachingOptimized` | nenhuma | GET, HEAD |
 
    Em **Custom error responses**: códigos `403` e `404` respondem `/index.html` com HTTP `200` (fallback da SPA). Associe o certificado ACM (us-east-1) e o domínio `plantao.suaempresa.com`. Para os cabeçalhos de segurança, anexe uma *response headers policy* (a gerenciada `SecurityHeadersPolicy` cobre `nosniff` e `X-Frame-Options`).
@@ -150,7 +151,7 @@ No padrão (mesmo domínio) não há variável de build: o mesmo `dist` serve qu
 
    | Rota | Origin group | Cache |
    | --- | --- | --- |
-   | `/api/*`, `/auth/*` | `origin-plantao.suaempresa.com` (API) | desabilitado; todos os métodos HTTP; encaminha cookies |
+   | `/api/*`, `/auth/*`, `/plugins-assets/*` | `origin-plantao.suaempresa.com` (API) | desabilitado; todos os métodos HTTP; encaminha cookies |
    | `/*` | endpoint do site estático (`plantao365webprd.z6.web.core.windows.net`) | habilitado, compressão ligada |
 
    Associe o domínio personalizado `plantao.suaempresa.com` com certificado gerenciado e adicione um *rule set* para `X-Content-Type-Options`, `X-Frame-Options` e `Referrer-Policy`.
@@ -169,7 +170,7 @@ No padrão (mesmo domínio) não há variável de build: o mesmo `dist` serve qu
 
 ### Outros CDNs
 
-Qualquer CDN que cumpra a tabela de requisitos serve (Cloudflare, Fastly, Google Cloud CDN etc.). O ponto crítico é sempre o mesmo: rotear `/api/*` e `/auth/*` para a API sem cache e manter tudo no mesmo domínio.
+Qualquer CDN que cumpra a tabela de requisitos serve (Cloudflare, Fastly, Google Cloud CDN etc.). O ponto crítico é sempre o mesmo: rotear `/api/*`, `/auth/*` e `/plugins-assets/*` para a API (sem cache em `/api` e `/auth`) e manter tudo no mesmo domínio.
 
 ### Exemplo de publicação no CI (GitHub Actions)
 
@@ -191,7 +192,7 @@ Qualquer CDN que cumpra a tabela de requisitos serve (Cloudflare, Fastly, Google
 
 ### Alternativa: API em outro domínio
 
-Se o CDN não puder rotear `/api/*` e `/auth/*` para a API, sirva o front e a API em **subdomínios do mesmo site** (ex.: `plantao.suaempresa.com` e `api.suaempresa.com`) e o front chama a API diretamente:
+Se o CDN não puder rotear `/api/*`, `/auth/*` e `/plugins-assets/*` para a API, sirva o front e a API em **subdomínios do mesmo site** (ex.: `plantao.suaempresa.com` e `api.suaempresa.com`) e o front chama a API diretamente:
 
 | Onde | Configuração |
 | --- | --- |
@@ -223,7 +224,7 @@ Abra a tela de login e entre pelo SSO (ou pelo acesso master, em [[Primeiro-Aces
 ## Atualização
 
 - **Frontend:** build, `sync` para o armazenamento e invalidação de `index.html`/`site.webmanifest`.
-- **API:** altere a tag em `kustomization.yaml` e repita o passo 4. O Job de migração é imutável, por isso o `delete` antes do `apply`. O `apply` cria o Job junto com o Deployment (rolling update): se uma migração for incompatível com a versão anterior da API, reduza a API a 0 réplicas (`kubectl -n plantao365 scale deploy/plantao365-api --replicas=0`) antes de aplicar.
+- **API:** altere a tag em `kustomization.yaml` e repita o passo 4. O Job de migração é imutável, por isso o `delete` antes do `apply` (a API também aplica as migrações pendentes ao subir, com lock entre réplicas). O `apply` cria o Job junto com o Deployment (rolling update): se uma migração for incompatível com a versão anterior da API, reduza a API a 0 réplicas (`kubectl -n plantao365 scale deploy/plantao365-api --replicas=0`) antes de aplicar.
 - Publique API e frontend na mesma versão (release).
 
 ## Backup

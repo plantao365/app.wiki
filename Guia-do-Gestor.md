@@ -26,13 +26,16 @@ Quem cria a equipe passa a ser gestor dela (exceto o acesso master). Em **Exclui
 
 Abra por **Membros** na lista ou **Gerenciar membros** no formulário.
 
-- **Vincular**: no fim da lista, escolha uma pessoa já cadastrada em **Membros**, defina o papel (**Membro** ou **Gestor**) e o **Rodízio**, e clique **Vincular**.
-- **Papel** e **Rodízio**: a alteração é salva na hora e vale só para esta equipe.
+- **Vincular membro**: escolha uma pessoa já cadastrada em **Membros**, defina o **Papel** (qualquer papel cadastrado, ver [[Papeis-e-Permissoes]]), a **Data de ingresso** (escalas de datas anteriores não a consideram) e se **Participa do rodízio**, e clique **Vincular**. O vínculo é um **convite**: a pessoa só entra na equipe depois de aceitar.
+- **Convite**: a lista mostra **Aceito**, **Pendente** ou **Recusado** e permite filtrar por papel, rodízio e convite; **Reenviar convite** reenvia o e-mail enquanto não foi aceito.
+- **Editar**: abre o formulário do vínculo (papel, ingresso e rodízio) com **Salvar**; vale só para esta equipe.
 - **Perfil**: mostra e-mail, crachá, telefone, preferências e exceções futuras da pessoa.
 - **Desvincular**: tira a pessoa da equipe. Não é permitido se ela tiver plantões nas escalas da equipe.
 - O último gestor ativo da equipe não pode ser desvinculado nem rebaixado.
 
 ![Membros da equipe](images/teams-members.png)
+
+![Vincular membro](images/team-member-form.png)
 
 ## 2. Membros
 
@@ -40,8 +43,8 @@ Menu **Gestão > Membros**. Lista nome, e-mail e situação, com busca e filtros
 
 ![Membros](images/members.png)
 
-- **Novo membro**: informe nome e e-mail (é o convite; ver [[Primeiro-Acesso]]) e, se quiser, vincule às equipes.
-- **Papel** (por equipe): Gestor ou Membro.
+- **Novo membro**: informe nome e e-mail e, se quiser, vincule às equipes (ver [[Primeiro-Acesso]]). O formulário mostra o link de acesso para enviar à pessoa.
+- **Papel** (por equipe): qualquer papel cadastrado (de fábrica, Gestor e Membro).
 - **Rodízio** (por equipe): desmarque para quem não entra na escala (ex.: gestor).
 - **Editar > Desativar**: a pessoa deixa de entrar em novas escalas e perde o acesso; o histórico é mantido. Se houver plantões futuros publicados, o sistema os lista.
 
@@ -90,9 +93,11 @@ Menu **Escala**, com as abas **Escalas**, **Horários dos plantões**, **Exceç�
 ![Lista de escalas](images/schedule-admin-draft.png)
 
 6. No editor, cada linha é um dia: troque o **Responsável** quando necessário.
-7. **Publicar escala** torna o rascunho oficial e dispara os avisos por e-mail. Se houver dias sem responsável, o sistema pede confirmação. **Descartar rascunho** exclui (só rascunho pode ser excluído). Em escala publicada, cada alteração exige motivo e o membro é notificado.
+7. **Publicar escala** torna o rascunho oficial e dispara os avisos por e-mail. Se houver dias sem responsável, o sistema pede confirmação. **Descartar rascunho** exclui o rascunho. Quem tem a permissão `schedule:delete` também vê **Excluir escala** numa escala publicada: pede confirmação, remove todos os plantões e avisa os plugins (sem volta). Em escala publicada, cada alteração exige motivo e o membro é notificado.
 
 ![Rascunho no editor](images/schedule-admin-editor.png)
+
+![Confirmação de exclusão de escala publicada](images/schedule-delete-confirm.png)
 
 Escala publicada fica visível para todos em **Calendário**.
 
@@ -112,8 +117,18 @@ Menu **Saldo**, com abas **Meu saldo**, **Equipe** e **Ajustes**. Mostra previst
 
 ![Saldo da equipe](images/balance-team.png)
 
+## 8. Parâmetros
+
+Menu **Configuração > Parâmetros**. Regras aplicadas às próximas escalas geradas (escalas já geradas não mudam), com **Editar** em cada linha:
+
+- **Mesma pessoa em dias seguidos**: permitido ou não; não permitido, a geração evita a repetição, inclusive em relação ao último plantão publicado, mas atribui mesmo assim se não houver outro membro disponível.
+- **Considerar convites pendentes na escala**: se quem ainda não aceitou o convite da equipe entra no rodízio (recusados nunca entram).
+- **Retenção do histórico de auditoria**: dias de guarda dos registros (de 1 a 365; padrão 90); os mais antigos são excluídos de forma definitiva.
+
+![Parâmetros](images/settings.png)
+
 ## Auditoria
 
-Menu **Auditoria**. Trilha imutável das ações do gestor (criação de usuários, feriados, geração e publicação de escala, login master), com filtros por período, tipo de entidade e ator. **Detalhes** mostra o que mudou.
+Menu **Auditoria**. Trilha imutável das ações do gestor (criação de usuários, feriados, geração e publicação de escala, login master), com filtros por período, tipo de entidade e ator. **Detalhes** mostra o que mudou. Registros mais antigos que a retenção (padrão 90 dias, em **Parâmetros**) são excluídos.
 
 ![Auditoria](images/audit.png)

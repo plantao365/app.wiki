@@ -14,6 +14,7 @@ Toda a configuração é por variáveis de ambiente. Em Kubernetes, use o Config
 | `MANAGER_EMAILS` | produção¹ | vazio | gestores iniciais, separados por vírgula |
 | `MASTER_USERNAME` / `MASTER_PASSWORD` | não¹ | vazio | master key: usuário e senha (12+ caracteres) |
 | `SESSION_TTL_SECONDS` | não | `28800` | duração da sessão (mínimo 60) |
+| `AUTO_MIGRATE` | não | `true` | a API aplica as migrações pendentes ao subir, com lock entre réplicas; `false` desliga (rode `node dist/migrate.js up` à parte) |
 | `WEB_DIST_DIR` | não | vazio | pasta do build do front servida pela API (imagem única; já definida na imagem). Ver [[Implantacao-Imagem-Unica]] |
 | `COOKIE_SECURE` | não | produção: `true` | atributo Secure do cookie de sessão |
 | `CORS_ALLOWED_ORIGINS` | não | vazio | origens do front em outro domínio que a API (mesmo site), separadas por vírgula; habilita CORS com credenciais. Ver [[Implantacao-Kubernetes]] |
@@ -26,6 +27,9 @@ Toda a configuração é por variáveis de ambiente. Em Kubernetes, use o Config
 | `SMTP_SECURE` | não | `false` | `true` para TLS implícito (porta 465) |
 | `SMTP_USER` / `SMTP_PASSWORD` | não | - | credenciais SMTP |
 | `SMTP_FROM` | com `SMTP_HOST` | - | remetente |
+| `PLUGIN_INSTALL_TOKEN` | não | vazio | token da CLI de plugins (mínimo 32 caracteres); vazio: só quem tem `plugin:install` instala pela tela. Ver [[Plugins-Operacao]] |
+| `PLUGINS_DIR` | não | `<tmp>/plantao365-plugins` | cache local dos pacotes de plugin extraídos (o original fica no banco) |
+| `DOCS_URL` | não | `https://github.com/plantao365/app/wiki` | endereço da documentação usado nos avisos de recurso não configurado |
 
 ¹ Em produção é preciso `MANAGER_EMAILS` **ou** a master key.
 

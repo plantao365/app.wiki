@@ -47,6 +47,12 @@ Em **Perfil** (clique na foto/nome no rodapé do menu), nas abas **Perfil** (tel
 
 ![Perfil](images/profile.png)
 
+## Convites
+
+Quando um gestor vincula você a uma equipe, o e-mail traz o link para **Convites**: ali você vê a equipe, o papel oferecido e os gestores, e escolhe **Sim, aceitar** ou **Não** (a recusa pede confirmação). Aceito o convite, o menu e o acesso são recarregados com o papel da equipe.
+
+![Convites](images/invitations.png)
+
 ## Avisos por e-mail
 
 Você recebe aviso ao ser escalado, ao ter a escala alterada, nas trocas e lembretes antes do plantão.

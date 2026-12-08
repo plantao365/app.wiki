@@ -12,7 +12,7 @@
 | Tela de login diz "SSO não configurado" (e `/auth/login` dá 503) | sem `OIDC_*` fora de produção | entre pelo **Acesso master** ou preencha `OIDC_*`; ver [[SSO-Entra-ID]] |
 | Login master responde 429 | 5 falhas em 15 min | aguarde a janela esvaziar |
 | E-mails não chegam | sem `SMTP_HOST` (só log) ou SMTP incorreto | configure SMTP; veja `docker compose logs api` |
-| Erro de tabela inexistente | migrações não aplicadas | reaplique o Job `plantao365-migrate` (Kubernetes) ou `docker compose run --rm api node dist/migrate.js up` |
+| Erro de tabela inexistente | migrações não aplicadas (`AUTO_MIGRATE=false` ou falha na subida: o log traz "falha ao aplicar migrações") | corrija a causa e reinicie a API, ou reaplique o Job `plantao365-migrate` (Kubernetes) ou `docker compose run --rm api node dist/migrate.js up` |
 
 ## Comandos úteis
 

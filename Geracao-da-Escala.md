@@ -29,7 +29,8 @@ Tudo é lido da **equipe selecionada** no momento da geração. Alterações fei
 
 | Cadastro | Onde fica | Efeito na geração |
 | --- | --- | --- |
-| Membros da equipe | **Membros** | Só entra quem está **ativo** e com **Rodízio** marcado. |
+| Membros da equipe | **Membros** | Só entra quem está **ativo**, com **Rodízio** marcado, já ingressou na equipe e aceitou o convite (convite pendente só entra se o parâmetro **Considerar convites pendentes na escala** estiver em Sim; recusado nunca entra). |
+| Parâmetros da equipe | **Configuração > Parâmetros** | **Mesma pessoa em dias seguidos**: em Não, a geração evita repetir a pessoa em dias seguidos (inclusive em relação ao último plantão publicado), salvo se não houver outro disponível. |
 | Férias coletivas | **Férias** (tipo férias coletivas) | Dia sem plantão: 0h, sem responsável. Valem para a equipe (ou todas, nas antigas sem equipe). |
 | Férias e exceções do membro | **Férias** (gestor) ou **Perfil > Exceções** (membro) | Regra rígida: o membro **nunca** é escalado nesses dias. Vale para todos os tipos (férias, folga, outro). |
 | Feriados | **Feriados** | O dia vira feriado: usa o horário de feriado e conta como plantão especial. |

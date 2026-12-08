@@ -50,7 +50,7 @@ docker pull ghcr.io/plantao365/app:2.0.0
 ## Opção A: `docker run`
 
 ```bash
-# 1. migrações (não rodam sozinhas)
+# 1. migrações (opcional: a API também as aplica ao subir, salvo AUTO_MIGRATE=false)
 docker run --rm --env-file .env ghcr.io/plantao365/app:latest node dist/migrate.js up
 
 # 2. aplicação
@@ -73,9 +73,10 @@ plantao.suaempresa.com {
 ```bash
 cp .env.example .env     # defina POSTGRES_PASSWORD, APP_BASE_URL, MANAGER_EMAILS e OIDC_*
 docker compose -f docker-compose.single.yml build
-docker compose -f docker-compose.single.yml run --rm app node dist/migrate.js up
-docker compose -f docker-compose.single.yml up -d
+docker compose -f docker-compose.single.yml up -d       # a API aplica as migrações pendentes ao subir
 ```
+
+Para rodar as migrações à parte: `docker compose -f docker-compose.single.yml run --rm app node dist/migrate.js up`.
 
 A aplicação responde em `http://localhost:8080` (`WEB_PORT`). Serve para ambientes simples ou de homologação; em produção, prefira PostgreSQL gerenciado e um proxy com TLS na frente.
 
@@ -100,7 +101,7 @@ O Ingress passa a rotear `/` para o Service da API, que também serve o front. V
 
 ## Atualização
 
-Troque a tag da imagem, rode as migrações e reinicie: `docker pull` + `migrate.js up` + recriar o contêiner (docker), `build` + `migrate` + `up -d` (compose) ou altere a tag em `kustomization.yaml` e repita o passo de aplicação (Kubernetes). API e front sempre andam juntos, na mesma versão.
+Troque a tag da imagem e reinicie (a API aplica as migrações pendentes ao subir; `migrate.js up` serve para rodá-las à parte): `docker pull` + recriar o contêiner (docker), `build` + `up -d` (compose) ou altere a tag em `kustomization.yaml` e repita o passo de aplicação (Kubernetes). API e front sempre andam juntos, na mesma versão.
 
 ## Limitações
 

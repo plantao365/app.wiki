@@ -38,7 +38,7 @@ A cada subida a API cria como gestores os e-mails de `MANAGER_EMAILS` que ainda 
 
 ## Convite
 
-Cadastrar um usuário em **Membros > Novo membro** é o convite: ele entra via SSO com o papel atribuído e recebe um e-mail. A marca "Aguardando primeiro acesso" some quando ele entra.
+Cadastrar um usuário em **Membros > Novo membro** cria o acesso: ele entra via SSO (o cadastro é associado pelo e-mail) e a marca "Aguardando primeiro acesso" some quando ele entra. Vincular a pessoa a uma equipe é um **convite** com papel, ingresso e rodízio: ela recebe um e-mail (ou o link copiado pelo gestor), entra e **aceita ou recusa** em **Convites**; só depois de aceitar passa a fazer parte da equipe.
 
 ![Membros](images/members.png)
 
