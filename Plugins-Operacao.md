@@ -43,6 +43,7 @@ Todas são opcionais.
 
 | Variável | Padrão | Descrição |
 | --- | --- | --- |
+| `ENCRYPTION_KEY` | vazio | chave de criptografia de segredos para `ctx.crypto` (`1:<base64 de 32 bytes>`). Vazio: plugins que guardam credenciais ficam indisponíveis (ver [[Configuracao]]) |
 | `PLUGIN_INSTALL_TOKEN` | vazio | token da CLI, mínimo de 32 caracteres. Vazio: só um gestor logado instala |
 | `PLUGINS_DIR` | `<tmp>/plantao365-plugins` | cache local dos pacotes extraídos; precisa permitir escrita. A fonte é o banco |
 

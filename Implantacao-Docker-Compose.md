@@ -35,6 +35,7 @@ Guia para subir o Plantão365 localmente com PostgreSQL, API e web.
    | `MANAGER_EMAILS`    | e-mails dos gestores iniciais, separados por vírgula      |
    | `MASTER_USERNAME` / `MASTER_PASSWORD` | acesso master para o primeiro login (ver [[Primeiro-Acesso]]) |
    | `OIDC_*`            | dados do SSO (ver [[SSO-Entra-ID]])                       |
+   | `ENCRYPTION_KEY`    | chave de criptografia de segredos, necessária para plugins que guardam credenciais, como o Splunk On-Call. Gere com `echo "1:$(openssl rand -base64 32)"` (ver [[Configuracao]]) |
 
 4. Construa as imagens:
 
@@ -96,6 +97,8 @@ Os dados ficam no volume `db-data`. Faça dump periódico:
 ```bash
 docker compose exec db pg_dump -U plantao360 plantao360 > backup.sql
 ```
+
+Guarde também a `ENCRYPTION_KEY`, em local separado do dump: sem ela, os segredos cifrados dos plugins não podem ser recuperados.
 
 ## Imagem publicada
 

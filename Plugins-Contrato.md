@@ -1,6 +1,6 @@
 # Plugins: contrato
 
-Contrato do kernel **2.5.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
+Contrato do kernel **2.6.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
 
 ## Manifesto (`plantao365.plugin.json`)
 
@@ -104,9 +104,23 @@ O lint de estilo reprova no build e o kernel confere de novo no install:
 
 Pacote com front sem `styleCheck: "passed"` é recusado. Checklist completo no [README do web-sdk](https://github.com/plantao365/app/blob/main/packages/web-sdk/README.md).
 
+## Criptografia de segredos (`ctx.crypto`)
+
+Credenciais e tokens guardados no banco passam por `ctx.crypto`; o plugin não tem chave própria. A chave é a env `ENCRYPTION_KEY` do servidor ([[Configuracao]]).
+
+```ts
+if (!ctx.crypto.available) ctx.logger.warn({}, 'ENCRYPTION_KEY ausente: integração desabilitada');
+const blob = ctx.crypto.encrypt(apiKey, [teamId, 'api_key']); // grave o blob na coluna
+const plain = ctx.crypto.decrypt(blob, [teamId, 'api_key']); // mesmo contexto, senão lança
+```
+
+- AES-256-GCM em envelope. O `context` (partes não vazias, sem `|`) entra na AAD: copiar o blob para outra linha ou campo falha ao decifrar. Inclua o dono (equipe) e o campo.
+- `versionOf(blob)` e `currentVersion` indicam o que ainda usa uma chave antiga após a rotação; `mask(texto)` devolve só os 4 últimos caracteres para exibir.
+- Sem `ENCRYPTION_KEY`, `available` é `false` e `encrypt`/`decrypt` lançam `encryption_unavailable`: trate no `setup` e responda 503.
+
 ## Versionamento (`KERNEL_API_VERSION`)
 
-O kernel instala o plugin se o **major** for igual e o kernel for **igual ou mais novo** que o pedido. Kernel `1.2.0` aceita `^1.0.0`, `^1.1.0` e `^1.2.0`; recusa `^1.3.0` e `^2.0.0`. O kernel atual é o `2.5.0`. A checagem acontece no install; após atualizar o app com mudança de major do kernel, instale versões novas dos plugins.
+O kernel instala o plugin se o **major** for igual e o kernel for **igual ou mais novo** que o pedido. Kernel `1.2.0` aceita `^1.0.0`, `^1.1.0` e `^1.2.0`; recusa `^1.3.0` e `^2.0.0`. O kernel atual é o `2.6.0`. A checagem acontece no install; após atualizar o app com mudança de major do kernel, instale versões novas dos plugins.
 
 | Mudança | Exemplos |
 | --- | --- |
@@ -121,6 +135,8 @@ Histórico do contrato 2.x (plugin `^2.0.0` continua funcionando em todos; quem 
 - **2.2.0**: eventos `unavailability.changed`, `work_hours.changed` e `shift_exception.changed`.
 - **2.3.0**: evento `schedule.deleted` e hook `schedules.beforeDelete`; **2.4.0**: `schedule.deleted` traz `teamId`.
 - **2.5.0**: evento `schedule.changed` (`cause`: `shift_edit`, `swap` ou `holiday_recalc`; só para escala publicada) e `teamId` em `schedule.published`.
+
+- **2.6.0**: `ctx.crypto` (criptografia de segredos do core).
 
 Adicionar um escopo de `ctx.core` também é mudança de minor.
 Ao mudar o contrato, atualize juntos: `KERNEL_API_VERSION` (`apps/api/src/plugins/types.ts`), o comentário de versão do `plugin-sdk`, o `kernelApi` do template da CLI e o do plugin de referência.

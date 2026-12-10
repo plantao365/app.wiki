@@ -29,13 +29,26 @@ Toda a configuração é por variáveis de ambiente. Em Kubernetes, use o Config
 | `SMTP_FROM` | com `SMTP_HOST` | - | remetente |
 | `PLUGIN_INSTALL_TOKEN` | não | vazio | token da CLI de plugins (mínimo 32 caracteres); vazio: só quem tem `plugin:install` instala pela tela. Ver [[Plugins-Operacao]] |
 | `PLUGINS_DIR` | não | `<tmp>/plantao365-plugins` | cache local dos pacotes de plugin extraídos (o original fica no banco) |
+| `ENCRYPTION_KEY` | não² | - | chave mestra de criptografia de segredos (core e plugins), `1:<base64 de 32 bytes>[,2:...]` |
 | `DOCS_URL` | não | `https://github.com/plantao365/app/wiki` | endereço da documentação usado nos avisos de recurso não configurado |
 
 ¹ Em produção é preciso `MANAGER_EMAILS` **ou** a master key.
 
+² Sem `ENCRYPTION_KEY` a API sobe, mas plugins que guardam credenciais (ex.: Splunk On-Call) ficam indisponíveis. Veja [Criptografia de segredos](#criptografia-de-segredos).
+
 ## Somente no compose
 
 `POSTGRES_USER` (padrão `plantao360`), `POSTGRES_PASSWORD` (**obrigatória**), `POSTGRES_DB` (padrão `plantao360`) e `WEB_PORT` (padrão `8080`).
+
+## Criptografia de segredos
+
+`ENCRYPTION_KEY` é a chave mestra usada pelo core e por todos os plugins para cifrar segredos em repouso (AES-256-GCM, envelope DEK/KEK). Os plugins não têm chave própria e não leem a chave: usam `ctx.crypto` do core ([[Plugins-Contrato]]).
+
+- **Gerar:** `echo "1:$(openssl rand -base64 32)"`. O formato é `<versão>:<base64 de 32 bytes>`.
+- **Guardar:** como secret do ambiente (`.env` fora do repositório, Secret do Kubernetes). Nunca no repositório nem no banco.
+- **Rotação:** acrescente uma versão maior mantendo a antiga (`1:<antiga>,2:<nova>`). Novos valores usam a maior versão; os antigos continuam legíveis. Remova a antiga só depois de regravar os segredos.
+- **Perda da chave:** os segredos cifrados ficam irrecuperáveis. Faça backup da chave separado do backup do banco.
+- **Sem a chave:** a API registra aviso na subida; plugins que dependem dela respondem 503 `encryption_unavailable`.
 
 ## Pontos de atenção
 

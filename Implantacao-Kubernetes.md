@@ -28,7 +28,7 @@ usuário ──► CDN (https://plantao.suaempresa.com)
 | --- | --- | --- |
 | Namespace `plantao365` | `namespace.yaml` | |
 | ConfigMap `plantao365-config` | `configmap.yaml` | variáveis não sensíveis (`APP_BASE_URL`, `OIDC_*`, `MANAGER_EMAILS`, SMTP) |
-| Secret `plantao365-secret` | `secret.example.yaml` (modelo) | `DATABASE_URL`, `OIDC_CLIENT_SECRET`, master key, SMTP e `PLUGIN_INSTALL_TOKEN` (opcional); criado fora do Git |
+| Secret `plantao365-secret` | `secret.example.yaml` (modelo) | `DATABASE_URL`, `OIDC_CLIENT_SECRET`, master key, SMTP, `ENCRYPTION_KEY` e `PLUGIN_INSTALL_TOKEN` (opcional); criado fora do Git |
 | Deployment, Service e PDB da API | `api.yaml` | 2 réplicas, porta 3000, probes em `/health` |
 | Ingress | `ingress.yaml` | expõe `/api`, `/auth`, `/plugins-assets` e `/health` no **host de origem** (ex.: `origin-plantao.suaempresa.com`) |
 | Job `plantao365-migrate` | `migrate-job.yaml` | aplica as migrações (a API também as aplica ao subir, salvo `AUTO_MIGRATE=false`) |
@@ -53,7 +53,7 @@ usuário ──► CDN (https://plantao.suaempresa.com)
      --from-literal=OIDC_CLIENT_SECRET='...'
    ```
 
-   Opcionalmente inclua `MASTER_USERNAME`, `MASTER_PASSWORD` ([[Primeiro-Acesso]]) e `SMTP_USER`/`SMTP_PASSWORD`. Em ambientes gerenciados prefira External Secrets, Sealed Secrets ou Vault.
+   Opcionalmente inclua `MASTER_USERNAME`, `MASTER_PASSWORD` ([[Primeiro-Acesso]]), `SMTP_USER`/`SMTP_PASSWORD` e `ENCRYPTION_KEY` (`--from-literal=ENCRYPTION_KEY="1:$(openssl rand -base64 32)"`), obrigatória para plugins que guardam credenciais, como o Splunk On-Call. Guarde a chave fora do cluster: perdê-la torna os segredos cifrados irrecuperáveis ([[Configuracao]]). Em ambientes gerenciados prefira External Secrets, Sealed Secrets ou Vault.
 
 4. Aplique e aguarde a migração:
 
