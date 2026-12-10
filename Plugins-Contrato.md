@@ -1,6 +1,6 @@
 # Plugins: contrato
 
-Contrato do kernel **2.6.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
+Contrato do kernel **2.7.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pacotes `@plantao365/plugin-sdk` (servidor) e `@plantao365/web-sdk` (front). Visão geral em [[Plugins]].
 
 ## Manifesto (`plantao365.plugin.json`)
 
@@ -10,7 +10,7 @@ Contrato do kernel **2.6.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pa
 | `name`, `version`, `description` | nome exibido, semver e descrição (até 500 caracteres) |
 | `kernelApi` | faixa aceita, sempre `^MAJOR.MINOR.PATCH` |
 | `plantao365` | opcional: faixa de versões do app com a qual o plugin funciona (ex.: `>=1.33.0 <2.0.0`; comparadores `>=`, `>`, `<=`, `<`, `=` e `^`, separados por espaço). Fora dela o install responde 422 `incompatible_app`. É independente de `kernelApi`: os dois precisam passar |
-| `requires` | opcional: `[{ scope, reason }]` com os acessos ao core que o plugin quer (`schedule:read`, `members:read`, `members:email`). `reason` é obrigatório e aparece na revisão; o administrador autoriza cada um na instalação |
+| `requires` | opcional: `[{ scope, reason }]` com os acessos ao core que o plugin quer (`schedule:read`, `members:read`, `members:email`, `crypto:encrypt`, `crypto:decrypt`). `reason` é obrigatório e aparece na revisão; o administrador autoriza cada um na instalação |
 | `navGroups` | opcional (kernel 2.1.0): seções de menu do plugin, `[{ id, label }]` (até 5; `id` em kebab-case de 2 a 30 caracteres, `label` até 40) |
 | `permissions` | permissões que o plugin oferece ao cadastro de papéis: `[{ resource, action, label, description }]`; o kernel publica `<id>.<resource>:<action>`. Declarar não concede acesso: só o Admin as recebe, o resto é configurado nos papéis ([[Papeis-e-Permissoes]]) |
 | `guestReadPaths` | rotas do plugin que o convidado pode ler (GET/HEAD), ex.: `/contacts/:id`; até 20 |
@@ -34,7 +34,7 @@ Contrato do kernel **2.6.0** (vindo do 1.x: [[Plugins-Migracao-do-SDK]]), nos pa
 | `hooks.rotation.prepare(hook)` | ajustes na geração da escala |
 | `hooks.swaps.beforeAction(hook)` | veto de ações de troca |
 | `hooks.schedules.beforeDelete(hook)` | veto da exclusão de uma escala (kernel 2.3.0) |
-| `core` | recursos do core autorizados em `requires`: `core.schedule.listShifts({ teamId, from, to, userId? })` (`schedule:read`; plantões publicados, até 366 dias), `core.members.list(teamId)` e `core.members.listOnRotation(teamId, date)` (`members:read`; sem e-mail, que só vem com `members:email`). Sem autorização o recurso é `undefined`; `core.granted` lista o que foi concedido |
+| `core` | recursos do core autorizados em `requires`: `core.schedule.listShifts({ teamId, from, to, userId? })` (`schedule:read`; plantões publicados, até 366 dias), `core.members.list(teamId)` e `core.members.listOnRotation(teamId, date)` (`members:read`; sem e-mail, que só vem com `members:email`). Sem autorização o recurso é `undefined`; `core.granted` lista o que foi concedido. `crypto:encrypt` e `crypto:decrypt` liberam `ctx.crypto.encrypt` e `ctx.crypto.decrypt` (ver a seção Criptografia de segredos abaixo) |
 | `scheduleImpact.run(tx, trigger, opts?)` | regra core de impacto em escala publicada |
 
 ### Rotas
@@ -106,7 +106,7 @@ Pacote com front sem `styleCheck: "passed"` é recusado. Checklist completo no [
 
 ## Criptografia de segredos (`ctx.crypto`)
 
-Credenciais e tokens guardados no banco passam por `ctx.crypto`; o plugin não tem chave própria. A chave é a env `ENCRYPTION_KEY` do servidor ([[Configuracao]]).
+Credenciais e tokens guardados no banco passam por `ctx.crypto`; o plugin não tem chave própria. A chave é a env `ENCRYPTION_KEY` do servidor ([[Configuracao]]). Cifrar e decifrar são acessos ao core: o plugin declara `crypto:encrypt` e/ou `crypto:decrypt` em `requires` e o administrador autoriza na instalação.
 
 ```ts
 if (!ctx.crypto.available) ctx.logger.warn({}, 'ENCRYPTION_KEY ausente: integração desabilitada');
@@ -116,6 +116,7 @@ const plain = ctx.crypto.decrypt(blob, [teamId, 'api_key']); // mesmo contexto, 
 
 - AES-256-GCM em envelope. O `context` (partes não vazias, sem `|`) entra na AAD: copiar o blob para outra linha ou campo falha ao decifrar. Inclua o dono (equipe) e o campo.
 - `versionOf(blob)` e `currentVersion` indicam o que ainda usa uma chave antiga após a rotação; `mask(texto)` devolve só os 4 últimos caracteres para exibir.
+- Sem a autorização, `encrypt`/`decrypt` lançam `crypto_not_granted`; `mask`, `versionOf`, `available` e `currentVersion` não exigem.
 - Sem `ENCRYPTION_KEY`, `available` é `false` e `encrypt`/`decrypt` lançam `encryption_unavailable`: trate no `setup` e responda 503.
 
 ## Versionamento (`KERNEL_API_VERSION`)
@@ -137,6 +138,7 @@ Histórico do contrato 2.x (plugin `^2.0.0` continua funcionando em todos; quem 
 - **2.5.0**: evento `schedule.changed` (`cause`: `shift_edit`, `swap` ou `holiday_recalc`; só para escala publicada) e `teamId` em `schedule.published`.
 
 - **2.6.0**: `ctx.crypto` (criptografia de segredos do core).
+- **2.7.0**: `ctx.crypto.encrypt`/`decrypt` exigem os acessos `crypto:encrypt`/`crypto:decrypt` em `requires`. Plugin que os usa pede `kernelApi` `^2.7.0`.
 
 Adicionar um escopo de `ctx.core` também é mudança de minor.
 Ao mudar o contrato, atualize juntos: `KERNEL_API_VERSION` (`apps/api/src/plugins/types.ts`), o comentário de versão do `plugin-sdk`, o `kernelApi` do template da CLI e o do plugin de referência.

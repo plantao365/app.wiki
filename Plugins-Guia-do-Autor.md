@@ -51,7 +51,7 @@ export default definePlugin({
 - `hono` e `postgres` ficam fora do bundle e o pacote é instalado sem `node_modules`: importe deles apenas tipos (`import type`) e use o que vem no `ctx`.
 - Nunca edite uma migração já publicada.
 - Mutação que afeta a escala chama `ctx.scheduleImpact.run`.
-- Para ler dados do core (plantões publicados, membros), declare `requires` no manifesto (`schedule:read`, `members:read`, `members:email`): o administrador autoriza cada acesso na instalação e, sem ele, `ctx.core.schedule` e `ctx.core.members` não existem. Para limitar a versão do app, use `plantao365` (ex.: `">=2.0.0 <3.0.0"`). Detalhes em [[Plugins-Contrato]].
+- Para ler dados do core (plantões publicados, membros), declare `requires` no manifesto (`schedule:read`, `members:read`, `members:email`, `crypto:encrypt`, `crypto:decrypt`): o administrador autoriza cada acesso na instalação e, sem ele, `ctx.core.schedule` e `ctx.core.members` não existem e `ctx.crypto.encrypt`/`decrypt` lançam `crypto_not_granted`. Para limitar a versão do app, use `plantao365` (ex.: `">=2.0.0 <3.0.0"`). Detalhes em [[Plugins-Contrato]].
 
 ## 4. Front
 
