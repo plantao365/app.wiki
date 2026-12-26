@@ -2,7 +2,7 @@
 
 Consulte a escala do Plantão365 conversando com um assistente de IA (ChatGPT, Claude Code e outros clientes [MCP](https://modelcontextprotocol.io)).
 
-> **Disponibilidade:** funcionalidade em revisão, ainda sem release. Vale a partir da versão que a incluir e precisa estar ligada pela pessoa que administra a instalação ([[MCP-Instalacao-e-Arquitetura]]).
+> **Disponibilidade:** release candidate `2.17.0-rc.1`, ainda sem versão final. Precisa estar ligado pela pessoa que administra a instalação ([[MCP-Instalacao-e-Arquitetura]]). As telas abaixo são de um ambiente de teste.
 
 ## O que dá para fazer
 
@@ -40,6 +40,8 @@ Adicione um conector (app) MCP personalizado com a URL `https://plantao.suaempre
 2. A tela **Autorizar acesso** mostra o nome do assistente e para onde você volta.
 3. **Autorizar** ou **Negar**.
 
+![Tela Autorizar acesso, com o assistente Claude Code pedindo consulta somente leitura](images/mcp-consentimento.png)
+
 Autorize só se foi você que iniciou a conexão. O pedido expira em 10 minutos.
 
 Cada pessoa autoriza o próprio acesso: não existe senha, chave ou token para copiar ou compartilhar.
@@ -47,6 +49,8 @@ Cada pessoa autoriza o próprio acesso: não existe senha, chave ou token para c
 ## Ver e revogar acessos
 
 **Perfil → Assistentes conectados → Revogar acesso.** O efeito é imediato. A seção só aparece quando há conexão ativa.
+
+![Perfil com a seção Assistentes conectados e o botão Revogar acesso](images/mcp-perfil-assistentes.png)
 
 Sem uso por 30 dias, a conexão expira e é preciso autorizar de novo.
 
@@ -60,9 +64,41 @@ Sem uso por 30 dias, a conexão expira e é preciso autorizar de novo.
 
 ## Para quem administra: plugins
 
-Plugins podem oferecer consultas próprias ao assistente (é opcional para o plugin).
+Plugins podem oferecer consultas próprias ao assistente (é opcional para o plugin). Cada plugin é ligado e desligado no MCP separadamente.
 
-Em **Plugins → Editar**, seção **Assistentes de IA (MCP)**, marque ou desmarque **Disponível via MCP**. Vem ligado por padrão, não desabilita o plugin e fica registrado na auditoria. A lista de plugins mostra a situação na coluna **MCP**.
+### 1. Conferir na instalação
+
+Em **Plugins → Instalar de arquivo → Revisar**, a seção **Ferramentas para assistentes de IA** mostra o que o plugin vai publicar e avisa quando envia e-mail e telefone.
+
+![Revisão de instalação com a seção Ferramentas para assistentes de IA](images/mcp-instalar-revisao.png)
+
+### 2. Ver a situação
+
+A lista de plugins tem a coluna **MCP**: **Ativo**, **Desativado** ou "—" (plugin sem consultas).
+
+![Lista de plugins com a coluna MCP ativa nos dois plugins](images/mcp-plugins-lista.png)
+
+### 3. Ligar ou desligar
+
+Em **Plugins → Editar**, seção **Assistentes de IA (MCP)**, marque ou desmarque **Disponível via MCP** e clique em **Salvar**. Vem ligado por padrão, não desabilita o plugin e fica registrado na auditoria.
+
+![Edição do plugin Contatos de emergência](images/mcp-plugin-editar.png)
+
+Ligado:
+
+![Seção MCP com Disponível via MCP marcado](images/mcp-secao-ativo.png)
+
+Desligado:
+
+![Seção MCP do Splunk On-Call com Disponível via MCP desmarcado](images/mcp-secao-desligado.png)
+
+![Edição do plugin Splunk On-Call antes de salvar](images/mcp-plugin-desligar.png)
+
+Depois de salvar, o plugin continua **Habilitado** e o MCP aparece **Desativado**:
+
+![Lista de plugins com o MCP do Splunk On-Call desativado](images/mcp-plugins-lista-desligado.png)
+
+### Quem pode usar
 
 Cada consulta de plugin exige uma permissão do plugin, que de fábrica só o papel **Admin** tem. Para liberar a outras pessoas, ajuste os [[Papeis-e-Permissoes]].
 

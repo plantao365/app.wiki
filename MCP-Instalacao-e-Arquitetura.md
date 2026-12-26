@@ -2,7 +2,7 @@
 
 Guia técnico do servidor MCP do Plantão365. Uso no dia a dia: [[MCP-Guia-de-Uso]].
 
-> **Disponibilidade:** em revisão, ainda sem release. Decisões: `docs/adr/0002-mcp-server.md` no repositório. Plugins exigem kernel **2.11.0**.
+> **Disponibilidade:** release candidate `2.17.0-rc.1` (imagens `ghcr.io/plantao365/app` e `app-api`), ainda sem versão final. Decisões: `docs/adr/0002-mcp-server.md` no repositório. Plugins exigem kernel **2.11.0**.
 
 ## Instalação
 
@@ -144,6 +144,10 @@ Opcional. O plugin só declara no manifesto rotas `GET` que já tem:
 - `sharesContactData: true` mantém e-mail e telefone. Matrícula e foto nunca saem.
 - Não exige subir o `kernelApi`: apps anteriores ignoram o campo.
 - Liga e desliga por plugin em **Plugins → Editar** (`PUT /api/plugins/:id/mcp`, permissão `plugin:enable`).
+
+Telas de instalação e do liga e desliga: [[MCP-Guia-de-Uso]].
+
+![Seção MCP na edição de um plugin](images/mcp-secao-ativo.png)
 
 Contrato completo: [[Plugins-Contrato]] e `docs/plugins.md`.
 

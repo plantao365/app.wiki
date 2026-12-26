@@ -18,7 +18,7 @@ Toda a configuração é por variáveis de ambiente. Em Kubernetes, use o Config
 | `WEB_DIST_DIR` | não | vazio | pasta do build do front servida pela API (imagem única; já definida na imagem). Ver [[Implantacao-Imagem-Unica]] |
 | `COOKIE_SECURE` | não | produção: `true` | atributo Secure do cookie de sessão |
 | `CORS_ALLOWED_ORIGINS` | não | vazio | origens do front em outro domínio que a API (mesmo site), separadas por vírgula; habilita CORS com credenciais. Ver [[Implantacao-Kubernetes]] |
-| `MCP_ENABLED` | não | `false` | liga o servidor MCP em `/mcp` ([[MCP-Instalacao-e-Arquitetura]]; em revisão) |
+| `MCP_ENABLED` | não | `false` | liga o servidor MCP em `/mcp` ([[MCP-Instalacao-e-Arquitetura]]) |
 | `MCP_PUBLIC_URL` | não | vazio | origem pública de `/mcp` quando a API não está em `APP_BASE_URL` |
 | `OIDC_ISSUER` | produção | - | `https://login.microsoftonline.com/<tenant-id>/v2.0` |
 | `OIDC_CLIENT_ID` | produção | - | ID do aplicativo no Entra ID |
