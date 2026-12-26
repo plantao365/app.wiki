@@ -48,9 +48,11 @@ Cada pessoa autoriza o próprio acesso: não existe senha, chave ou token para c
 
 ## Ver e revogar acessos
 
-**Perfil → Assistentes conectados → Revogar acesso.** O efeito é imediato. A seção só aparece quando há conexão ativa.
+**Perfil → Assistentes de IA → Revogar acesso.** O efeito é imediato. A aba aparece quando o MCP está ligado na instalação.
 
-![Perfil com a seção Assistentes conectados e o botão Revogar acesso](images/mcp-perfil-assistentes.png)
+> A aba própria chega na release candidate seguinte à `2.17.0-rc.1`; na rc.1 a lista fica na aba **Perfil**, abaixo dos dados pessoais, e só aparece com conexão ativa.
+
+![Aba Assistentes de IA do perfil, com o botão Revogar acesso](images/mcp-perfil-assistentes.png)
 
 Sem uso por 30 dias, a conexão expira e é preciso autorizar de novo.
 
@@ -68,9 +70,15 @@ Plugins podem oferecer consultas próprias ao assistente (é opcional para o plu
 
 ### 1. Conferir na instalação
 
-Em **Plugins → Instalar de arquivo → Revisar**, a seção **Ferramentas para assistentes de IA** mostra o que o plugin vai publicar e avisa quando envia e-mail e telefone.
+Em **Plugins → Instalar de arquivo → Revisar**, a seção **Ferramentas para assistentes de IA** avisa quando o plugin envia e-mail e telefone. Clique em **Ver N ferramentas** para ver o que ele vai publicar.
 
-![Revisão de instalação com a seção Ferramentas para assistentes de IA](images/mcp-instalar-revisao.png)
+![Revisão de instalação com a lista de ferramentas recolhida](images/mcp-instalar-revisao.png)
+
+Lista aberta:
+
+![Revisão de instalação com a lista de ferramentas aberta](images/mcp-instalar-revisao-aberta.png)
+
+> A lista recolhível chega na release candidate seguinte à `2.17.0-rc.1`; na rc.1 ela aparece sempre aberta.
 
 ### 2. Ver a situação
 
