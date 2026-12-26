@@ -18,6 +18,11 @@
 - [[Geracao-da-Escala]]
 - [[Papeis-e-Permissoes]]
 
+**Assistentes de IA (MCP)**
+
+- [[MCP-Guia-de-Uso]]
+- [[MCP-Instalacao-e-Arquitetura]]
+
 **Plugins (2.0.0)**
 
 - [[Plugins]]

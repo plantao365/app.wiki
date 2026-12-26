@@ -21,6 +21,11 @@ Gestão de escala de plantão (sobreaviso): rodízio automático com revisão do
 - [[Papeis-e-Permissoes]]: papéis, permissões, como atribuir e o que o Convidado vê.
 - [[Geracao-da-Escala]]: como o rodízio aplica férias, exceções e horários e escolhe o responsável de cada dia.
 
+## Assistentes de IA (MCP)
+
+- [[MCP-Guia-de-Uso]]: consultar a escala pelo ChatGPT ou Claude Code.
+- [[MCP-Instalacao-e-Arquitetura]]: ligar o servidor, rotas, segurança e ferramentas.
+
 ## Plugins (a partir da 2.0.0)
 
 - [[Plugins]]: arquitetura, ciclo de vida e pacote.
