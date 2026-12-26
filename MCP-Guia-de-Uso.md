@@ -2,7 +2,7 @@
 
 Consulte a escala do Plantão365 conversando com um assistente de IA (ChatGPT, Claude Code e outros clientes [MCP](https://modelcontextprotocol.io)).
 
-> **Disponibilidade:** release candidate `2.17.0-rc.1`, ainda sem versão final. Precisa estar ligado pela pessoa que administra a instalação ([[MCP-Instalacao-e-Arquitetura]]). As telas abaixo são de um ambiente de teste.
+> **Disponibilidade:** release candidate `2.17.0-rc.2`, ainda sem versão final. Precisa estar ligado pela pessoa que administra a instalação ([[MCP-Instalacao-e-Arquitetura]]). As telas abaixo são de um ambiente de teste.
 
 ## O que dá para fazer
 
@@ -50,8 +50,6 @@ Cada pessoa autoriza o próprio acesso: não existe senha, chave ou token para c
 
 **Perfil → Assistentes de IA → Revogar acesso.** O efeito é imediato. A aba aparece quando o MCP está ligado na instalação.
 
-> A aba própria chega na release candidate seguinte à `2.17.0-rc.1`; na rc.1 a lista fica na aba **Perfil**, abaixo dos dados pessoais, e só aparece com conexão ativa.
-
 ![Aba Assistentes de IA do perfil, com o botão Revogar acesso](images/mcp-perfil-assistentes.png)
 
 Sem uso por 30 dias, a conexão expira e é preciso autorizar de novo.
@@ -77,8 +75,6 @@ Em **Plugins → Instalar de arquivo → Revisar**, a seção **Ferramentas para
 Lista aberta:
 
 ![Revisão de instalação com a lista de ferramentas aberta](images/mcp-instalar-revisao-aberta.png)
-
-> A lista recolhível chega na release candidate seguinte à `2.17.0-rc.1`; na rc.1 ela aparece sempre aberta.
 
 ### 2. Ver a situação
 

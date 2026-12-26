@@ -2,7 +2,7 @@
 
 Guia técnico do servidor MCP do Plantão365. Uso no dia a dia: [[MCP-Guia-de-Uso]].
 
-> **Disponibilidade:** release candidate `2.17.0-rc.1` (imagens `ghcr.io/plantao365/app` e `app-api`), ainda sem versão final. Decisões: `docs/adr/0002-mcp-server.md` no repositório. Plugins exigem kernel **2.11.0**.
+> **Disponibilidade:** release candidate `2.17.0-rc.2` (imagens `ghcr.io/plantao365/app` e `app-api`), ainda sem versão final. Decisões: `docs/adr/0002-mcp-server.md` no repositório. Plugins exigem kernel **2.11.0**.
 
 ## Instalação
 
